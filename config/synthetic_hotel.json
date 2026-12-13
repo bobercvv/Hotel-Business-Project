@@ -1,0 +1,29 @@
+{
+  "calibration_year": 2024,
+  "eta": 4.0,
+  "eta_scenarios": [
+    2.0,
+    4.0,
+    6.0
+  ],
+  "demand_phi": 0.4,
+  "demand_noise_std": 0.12,
+  "price_noise_std": 0.04,
+  "weekend_effect": 0.0,
+  "holiday_effect": 0.05,
+  "events_effect": 0.1,
+  "weather_effect": -0.03,
+  "price_demand_response": 0.08,
+  "usd_effect": 0.06,
+  "rate_effect": -0.15,
+  "inflation_effect": 0.5,
+  "inflation_lag_months": 2,
+  "max_event_duration_days": 7,
+  "gift_certificate_pattern": "подарочн.*сертификат|сертификат.*подарочн",
+  "usd_smoothing_days": 30,
+  "rate_extra_lag_days": 30,
+  "macro_smoothing_span": 60,
+  "usd_change_unit": 0.1,
+  "rate_change_unit_pp": 5.0,
+  "macro_price_response": 0.25
+}

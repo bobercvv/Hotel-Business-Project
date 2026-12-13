@@ -1,0 +1,30 @@
+# Python, notebooks and editors
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Collector inputs, transient data and local runs
+data/raw/
+data/processed/
+data/diagnostics/
+data/mart/snapshots/.build-*/
+logs/
+state/
+.tmp/
+*.log
+*.tmp
+docs/NEXT_STAGE_HANDOFF.md

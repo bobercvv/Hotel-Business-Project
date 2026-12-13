@@ -1,0 +1,1913 @@
+{
+  "days": 1065,
+  "coverage": {
+    "timepad_2024-01": {
+      "status": "complete",
+      "raw_rows": 7894,
+      "used_rows": 7517
+    },
+    "timepad_2024-02": {
+      "status": "complete",
+      "raw_rows": 8261,
+      "used_rows": 7769
+    },
+    "timepad_2024-03": {
+      "status": "complete",
+      "raw_rows": 8538,
+      "used_rows": 8015
+    },
+    "timepad_2024-04": {
+      "status": "complete",
+      "raw_rows": 8830,
+      "used_rows": 8276
+    },
+    "timepad_2024-05": {
+      "status": "complete",
+      "raw_rows": 8610,
+      "used_rows": 8225
+    },
+    "timepad_2024-06": {
+      "status": "complete",
+      "raw_rows": 10405,
+      "used_rows": 9873
+    },
+    "timepad_2024-07": {
+      "status": "complete",
+      "raw_rows": 8493,
+      "used_rows": 8214
+    },
+    "timepad_2024-08": {
+      "status": "complete",
+      "raw_rows": 9400,
+      "used_rows": 8796
+    },
+    "timepad_2024-09": {
+      "status": "complete",
+      "raw_rows": 9639,
+      "used_rows": 9202
+    },
+    "timepad_2024-10": {
+      "status": "complete",
+      "raw_rows": 11102,
+      "used_rows": 10606
+    },
+    "timepad_2024-11": {
+      "status": "complete",
+      "raw_rows": 11018,
+      "used_rows": 10515
+    },
+    "timepad_2024-12": {
+      "status": "complete",
+      "raw_rows": 10944,
+      "used_rows": 10470
+    },
+    "timepad_2025-01": {
+      "status": "complete",
+      "raw_rows": 8922,
+      "used_rows": 8608
+    },
+    "timepad_2025-02": {
+      "status": "complete",
+      "raw_rows": 10581,
+      "used_rows": 10220
+    },
+    "timepad_2025-03": {
+      "status": "complete",
+      "raw_rows": 12918,
+      "used_rows": 12612
+    },
+    "timepad_2025-04": {
+      "status": "complete",
+      "raw_rows": 12352,
+      "used_rows": 12188
+    },
+    "timepad_2025-05": {
+      "status": "complete",
+      "raw_rows": 12015,
+      "used_rows": 11910
+    },
+    "timepad_2025-06": {
+      "status": "complete",
+      "raw_rows": 12254,
+      "used_rows": 12128
+    },
+    "timepad_2025-07": {
+      "status": "complete",
+      "raw_rows": 11823,
+      "used_rows": 11723
+    },
+    "timepad_2025-08": {
+      "status": "complete",
+      "raw_rows": 24399,
+      "used_rows": 24334
+    },
+    "timepad_2025-09": {
+      "status": "complete",
+      "raw_rows": 13576,
+      "used_rows": 13454
+    },
+    "timepad_2025-10": {
+      "status": "complete",
+      "raw_rows": 13556,
+      "used_rows": 13448
+    },
+    "timepad_2025-11": {
+      "status": "complete",
+      "raw_rows": 15417,
+      "used_rows": 15334
+    },
+    "timepad_2025-12": {
+      "status": "complete",
+      "raw_rows": 15149,
+      "used_rows": 15077
+    },
+    "timepad_2026-01": {
+      "status": "complete",
+      "raw_rows": 14864,
+      "used_rows": 14795
+    },
+    "timepad_2026-02": {
+      "status": "complete",
+      "raw_rows": 16912,
+      "used_rows": 16828
+    },
+    "timepad_2026-03": {
+      "status": "complete",
+      "raw_rows": 17640,
+      "used_rows": 17566
+    },
+    "timepad_2026-04": {
+      "status": "complete",
+      "raw_rows": 18324,
+      "used_rows": 18244
+    },
+    "timepad_2026-05": {
+      "status": "complete",
+      "raw_rows": 18784,
+      "used_rows": 18732
+    },
+    "timepad_2026-06": {
+      "status": "complete",
+      "raw_rows": 15987,
+      "used_rows": 15913
+    },
+    "timepad_2026-07": {
+      "status": "complete",
+      "raw_rows": 17517,
+      "used_rows": 17468
+    },
+    "timepad_2026-08": {
+      "status": "complete",
+      "raw_rows": 17203,
+      "used_rows": 17151
+    },
+    "timepad_2026-09": {
+      "status": "complete",
+      "raw_rows": 17327,
+      "used_rows": 17226
+    },
+    "timepad_2026-10": {
+      "status": "complete",
+      "raw_rows": 19036,
+      "used_rows": 18942
+    },
+    "timepad_2026-11": {
+      "status": "complete",
+      "raw_rows": 18099,
+      "used_rows": 18040
+    }
+  },
+  "missing": [
+    {
+      "column": "date",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "is_weekend",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "is_holiday",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "is_day_off",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "is_workday",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "is_short_day",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "temperature_mean",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "temperature_max",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "temperature_min",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "precipitation_sum",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "wind_speed_max",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "events_count",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "key_rate_pct_observation_date",
+      "rows": 1065,
+      "missing": 3,
+      "missing_pct": 0.2816901408,
+      "initial_missing": 3,
+      "internal_missing": 0
+    },
+    {
+      "column": "key_rate_pct",
+      "rows": 1065,
+      "missing": 3,
+      "missing_pct": 0.2816901408,
+      "initial_missing": 3,
+      "internal_missing": 0
+    },
+    {
+      "column": "key_rate_pct_available_date",
+      "rows": 1065,
+      "missing": 3,
+      "missing_pct": 0.2816901408,
+      "initial_missing": 3,
+      "internal_missing": 0
+    },
+    {
+      "column": "key_rate_pct_known",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "usd_rub_observation_date",
+      "rows": 1065,
+      "missing": 10,
+      "missing_pct": 0.9389671362,
+      "initial_missing": 10,
+      "internal_missing": 0
+    },
+    {
+      "column": "usd_rub",
+      "rows": 1065,
+      "missing": 10,
+      "missing_pct": 0.9389671362,
+      "initial_missing": 10,
+      "internal_missing": 0
+    },
+    {
+      "column": "usd_rub_available_date",
+      "rows": 1065,
+      "missing": 10,
+      "missing_pct": 0.9389671362,
+      "initial_missing": 10,
+      "internal_missing": 0
+    },
+    {
+      "column": "usd_rub_known",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "inflation_yoy_pct_observation_date",
+      "rows": 1065,
+      "missing": 60,
+      "missing_pct": 5.6338028169,
+      "initial_missing": 60,
+      "internal_missing": 0
+    },
+    {
+      "column": "inflation_yoy_pct",
+      "rows": 1065,
+      "missing": 60,
+      "missing_pct": 5.6338028169,
+      "initial_missing": 60,
+      "internal_missing": 0
+    },
+    {
+      "column": "inflation_yoy_pct_available_date",
+      "rows": 1065,
+      "missing": 60,
+      "missing_pct": 5.6338028169,
+      "initial_missing": 60,
+      "internal_missing": 0
+    },
+    {
+      "column": "inflation_yoy_pct_known",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "occupancy_pct",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "avg_room_price_rub",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    },
+    {
+      "column": "revpar_rub",
+      "rows": 1065,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "initial_missing": 0,
+      "internal_missing": 0
+    }
+  ],
+  "flags": {
+    "occupancy_pct_iqr": {
+      "n": 1065,
+      "flagged": 8
+    },
+    "occupancy_pct_mad28": {
+      "n": 1038,
+      "flagged": 16
+    },
+    "avg_room_price_rub_iqr": {
+      "n": 1065,
+      "flagged": 3
+    },
+    "avg_room_price_rub_mad28": {
+      "n": 1038,
+      "flagged": 18
+    },
+    "revpar_rub_iqr": {
+      "n": 1065,
+      "flagged": 0
+    },
+    "revpar_rub_mad28": {
+      "n": 1038,
+      "flagged": 25
+    },
+    "temperature_mean_iqr": {
+      "n": 1065,
+      "flagged": 3
+    },
+    "temperature_mean_mad28": {
+      "n": 1038,
+      "flagged": 47
+    },
+    "temperature_max_iqr": {
+      "n": 1065,
+      "flagged": 0
+    },
+    "temperature_max_mad28": {
+      "n": 1038,
+      "flagged": 56
+    },
+    "temperature_min_iqr": {
+      "n": 1065,
+      "flagged": 10
+    },
+    "temperature_min_mad28": {
+      "n": 1038,
+      "flagged": 42
+    },
+    "precipitation_sum_iqr": {
+      "n": 1065,
+      "flagged": 127
+    },
+    "precipitation_sum_mad28": {
+      "n": 1038,
+      "flagged": 288
+    },
+    "wind_speed_max_iqr": {
+      "n": 1065,
+      "flagged": 40
+    },
+    "wind_speed_max_mad28": {
+      "n": 1038,
+      "flagged": 22
+    },
+    "events_count_iqr": {
+      "n": 1065,
+      "flagged": 18
+    },
+    "events_count_mad28": {
+      "n": 1038,
+      "flagged": 47
+    }
+  },
+  "profiles": {
+    "weekday": [
+      {
+        "weekday": 0,
+        "occupancy_pct": 79.4717659767,
+        "avg_room_price_rub": 8808.1381920104,
+        "revpar_rub": 7007.1386633967,
+        "n": 153
+      },
+      {
+        "weekday": 1,
+        "occupancy_pct": 80.376962899,
+        "avg_room_price_rub": 8888.7739772301,
+        "revpar_rub": 7151.168037648,
+        "n": 152
+      },
+      {
+        "weekday": 2,
+        "occupancy_pct": 80.9659666303,
+        "avg_room_price_rub": 8898.2725410911,
+        "revpar_rub": 7209.7845322887,
+        "n": 152
+      },
+      {
+        "weekday": 3,
+        "occupancy_pct": 81.7778993744,
+        "avg_room_price_rub": 8863.2806451571,
+        "revpar_rub": 7254.6974636152,
+        "n": 152
+      },
+      {
+        "weekday": 4,
+        "occupancy_pct": 81.2030139573,
+        "avg_room_price_rub": 8936.6566168177,
+        "revpar_rub": 7258.9434009827,
+        "n": 152
+      },
+      {
+        "weekday": 5,
+        "occupancy_pct": 82.2386632761,
+        "avg_room_price_rub": 9028.1716295709,
+        "revpar_rub": 7426.0588278695,
+        "n": 152
+      },
+      {
+        "weekday": 6,
+        "occupancy_pct": 81.7321357483,
+        "avg_room_price_rub": 8989.431162697,
+        "revpar_rub": 7350.3191361962,
+        "n": 152
+      }
+    ],
+    "month": [
+      {
+        "month": 1,
+        "occupancy_pct": 77.799117009,
+        "avg_room_price_rub": 8454.8460148544,
+        "revpar_rub": 6572.1212773305,
+        "n": 93
+      },
+      {
+        "month": 2,
+        "occupancy_pct": 80.6263818196,
+        "avg_room_price_rub": 8198.3034579554,
+        "revpar_rub": 6603.9590106366,
+        "n": 85
+      },
+      {
+        "month": 3,
+        "occupancy_pct": 77.7466437646,
+        "avg_room_price_rub": 7868.9908523908,
+        "revpar_rub": 6112.4325046951,
+        "n": 93
+      },
+      {
+        "month": 4,
+        "occupancy_pct": 79.8320447815,
+        "avg_room_price_rub": 8066.7004455535,
+        "revpar_rub": 6432.9052276152,
+        "n": 90
+      },
+      {
+        "month": 5,
+        "occupancy_pct": 79.7574420604,
+        "avg_room_price_rub": 8284.2730255817,
+        "revpar_rub": 6601.5411058152,
+        "n": 93
+      },
+      {
+        "month": 6,
+        "occupancy_pct": 82.4447369212,
+        "avg_room_price_rub": 8760.1844734436,
+        "revpar_rub": 7220.2420251427,
+        "n": 90
+      },
+      {
+        "month": 7,
+        "occupancy_pct": 83.6719584137,
+        "avg_room_price_rub": 9017.7452307335,
+        "revpar_rub": 7540.3947691048,
+        "n": 93
+      },
+      {
+        "month": 8,
+        "occupancy_pct": 84.6323431573,
+        "avg_room_price_rub": 9774.2311412815,
+        "revpar_rub": 8267.6732833911,
+        "n": 93
+      },
+      {
+        "month": 9,
+        "occupancy_pct": 81.3068523916,
+        "avg_room_price_rub": 9455.7202540981,
+        "revpar_rub": 7682.0528943073,
+        "n": 90
+      },
+      {
+        "month": 10,
+        "occupancy_pct": 82.7707689851,
+        "avg_room_price_rub": 9572.0367172199,
+        "revpar_rub": 7919.8022729051,
+        "n": 93
+      },
+      {
+        "month": 11,
+        "occupancy_pct": 82.0527405255,
+        "avg_room_price_rub": 9639.1587420027,
+        "revpar_rub": 7907.70505304,
+        "n": 90
+      },
+      {
+        "month": 12,
+        "occupancy_pct": 80.4237123432,
+        "avg_room_price_rub": 10311.6180450087,
+        "revpar_rub": 8282.9535377724,
+        "n": 62
+      }
+    ]
+  },
+  "correlations": [
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_mean",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": 0.328945193,
+      "spearman": 0.3457194514
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_mean",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": 0.029260431,
+      "spearman": 0.0481551367
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_mean",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": 0.3290977606,
+      "spearman": 0.3439655412
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_mean",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": -0.0071220912,
+      "spearman": -0.0068400325
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_mean",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": 0.337459279,
+      "spearman": 0.3577628882
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_mean",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": -0.0444476238,
+      "spearman": -0.063761128
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_mean",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": 0.3643600612,
+      "spearman": 0.3891488533
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_mean",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": 0.0056907054,
+      "spearman": 0.0261403441
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_max",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": 0.312210771,
+      "spearman": 0.32381992
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_max",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": 0.0196511726,
+      "spearman": 0.0385535728
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_max",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": 0.3098919089,
+      "spearman": 0.3180695927
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_max",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": -0.0209980407,
+      "spearman": -0.0226548891
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_max",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": 0.3260433738,
+      "spearman": 0.3402009938
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_max",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": -0.0346801634,
+      "spearman": -0.0645477364
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_max",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": 0.3532454719,
+      "spearman": 0.3715870043
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_max",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": 0.0064490165,
+      "spearman": 0.031892743
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_min",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": 0.3404101437,
+      "spearman": 0.362494792
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_min",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": 0.0309455465,
+      "spearman": 0.0533469546
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_min",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": 0.3490084019,
+      "spearman": 0.3669973818
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_min",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": 0.0177517195,
+      "spearman": 0.0245754352
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_min",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": 0.3440071097,
+      "spearman": 0.3691179027
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_min",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": -0.051855069,
+      "spearman": -0.0618901542
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_min",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": 0.37213908,
+      "spearman": 0.4032719266
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "temperature_min",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": 0.0136619891,
+      "spearman": 0.0232634522
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "precipitation_sum",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": 0.0361841714,
+      "spearman": 0.0754763307
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "precipitation_sum",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": 0.0042818043,
+      "spearman": 0.0209184983
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "precipitation_sum",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": 0.0347710775,
+      "spearman": 0.0489098181
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "precipitation_sum",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": -0.03083749,
+      "spearman": -0.0247602155
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "precipitation_sum",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": 0.0433897593,
+      "spearman": 0.0523668484
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "precipitation_sum",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": -0.001280076,
+      "spearman": -0.0168378937
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "precipitation_sum",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": 0.0524917683,
+      "spearman": 0.0714435774
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "precipitation_sum",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": 0.0293595299,
+      "spearman": 0.0456186961
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "wind_speed_max",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": -0.0987146695,
+      "spearman": -0.079335266
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "wind_speed_max",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": -0.0386015153,
+      "spearman": -0.0418303883
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "wind_speed_max",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": -0.0828162761,
+      "spearman": -0.0739546601
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "wind_speed_max",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": -0.0121134988,
+      "spearman": -0.0103133179
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "wind_speed_max",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": -0.0736820385,
+      "spearman": -0.0522976701
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "wind_speed_max",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": 0.0288269555,
+      "spearman": 0.036989833
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "wind_speed_max",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": -0.0863386469,
+      "spearman": -0.0798808353
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "wind_speed_max",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": 0.0024648237,
+      "spearman": -0.0032222128
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "key_rate_pct",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1062,
+      "pearson": -0.2430672037,
+      "spearman": -0.2518117174
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "key_rate_pct",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1055,
+      "pearson": -0.0256197988,
+      "spearman": -0.0310757185
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "key_rate_pct",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1061,
+      "pearson": -0.2405520711,
+      "spearman": -0.2497044535
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "key_rate_pct",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1054,
+      "pearson": 0.0017810223,
+      "spearman": -0.0114137043
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "key_rate_pct",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1055,
+      "pearson": -0.2526606,
+      "spearman": -0.2617625929
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "key_rate_pct",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1048,
+      "pearson": 0.0185344433,
+      "spearman": 0.0161863611
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "key_rate_pct",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1048,
+      "pearson": -0.263995724,
+      "spearman": -0.2729855646
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "key_rate_pct",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1041,
+      "pearson": -0.0583307844,
+      "spearman": -0.0907067823
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "usd_rub",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1055,
+      "pearson": -0.1383846341,
+      "spearman": -0.1040450323
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "usd_rub",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1048,
+      "pearson": -0.0513241114,
+      "spearman": -0.0457800115
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "usd_rub",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1054,
+      "pearson": -0.1378003627,
+      "spearman": -0.1007530498
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "usd_rub",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1047,
+      "pearson": -0.0344424765,
+      "spearman": -0.019241516
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "usd_rub",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1048,
+      "pearson": -0.1459315506,
+      "spearman": -0.112129901
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "usd_rub",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1041,
+      "pearson": 0.0477869483,
+      "spearman": 0.0302142439
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "usd_rub",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1041,
+      "pearson": -0.1663223554,
+      "spearman": -0.1349058376
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "usd_rub",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1034,
+      "pearson": -0.0100928402,
+      "spearman": 0.0072979013
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "inflation_yoy_pct",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1005,
+      "pearson": -0.189822767,
+      "spearman": -0.1757131457
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "inflation_yoy_pct",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 998,
+      "pearson": 0.0290611472,
+      "spearman": 0.0588542697
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "inflation_yoy_pct",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1004,
+      "pearson": -0.1921890187,
+      "spearman": -0.1794311
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "inflation_yoy_pct",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 997,
+      "pearson": -0.0022399696,
+      "spearman": 0.0296450869
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "inflation_yoy_pct",
+      "lag": 7,
+      "mode": "levels",
+      "n": 998,
+      "pearson": -0.1967081517,
+      "spearman": -0.1869437961
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "inflation_yoy_pct",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 991,
+      "pearson": -0.028715409,
+      "spearman": -0.0401483392
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "inflation_yoy_pct",
+      "lag": 14,
+      "mode": "levels",
+      "n": 991,
+      "pearson": -0.2007988952,
+      "spearman": -0.1950407138
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "inflation_yoy_pct",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 984,
+      "pearson": -0.0089506512,
+      "spearman": -0.0208410243
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "events_count",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": 0.290258133,
+      "spearman": 0.3134345553
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "events_count",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": 0.1627024021,
+      "spearman": 0.1403040151
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "events_count",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": 0.1818921205,
+      "spearman": 0.1594257167
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "events_count",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": 0.1105600082,
+      "spearman": 0.082654842
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "events_count",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": 0.1760750498,
+      "spearman": 0.2570781126
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "events_count",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": -0.1235125335,
+      "spearman": -0.09703508
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "events_count",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": 0.1896213784,
+      "spearman": 0.2619292999
+    },
+    {
+      "target": "occupancy_pct",
+      "factor": "events_count",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": 0.0353837704,
+      "spearman": 0.0768203034
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_mean",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": 0.155045151,
+      "spearman": 0.1881298881
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_mean",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": -0.0651144998,
+      "spearman": -0.0687071376
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_mean",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": 0.1706003547,
+      "spearman": 0.2033707905
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_mean",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": -0.0480567032,
+      "spearman": -0.0502273109
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_mean",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": 0.2534569857,
+      "spearman": 0.2841344338
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_mean",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": 0.0201971001,
+      "spearman": 0.0162830356
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_mean",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": 0.3285759925,
+      "spearman": 0.3647191483
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_mean",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": 0.0237972255,
+      "spearman": 0.0272795352
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_max",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": 0.1114587551,
+      "spearman": 0.1414025693
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_max",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": -0.0426826484,
+      "spearman": -0.0545975831
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_max",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": 0.1262268623,
+      "spearman": 0.1557595706
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_max",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": -0.0334762617,
+      "spearman": -0.0352407885
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_max",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": 0.2028515883,
+      "spearman": 0.2330867362
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_max",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": -0.0086582565,
+      "spearman": -0.0089184449
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_max",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": 0.2808482492,
+      "spearman": 0.3176842852
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_max",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": 0.0145385511,
+      "spearman": 0.0105784099
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_min",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": 0.2136848856,
+      "spearman": 0.2447095156
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_min",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": -0.0742950865,
+      "spearman": -0.0756791978
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_min",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": 0.2262686521,
+      "spearman": 0.2586666062
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_min",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": -0.0669583439,
+      "spearman": -0.0720820048
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_min",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": 0.3154484372,
+      "spearman": 0.3420884866
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_min",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": 0.0481335016,
+      "spearman": 0.0434496959
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_min",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": 0.3833912054,
+      "spearman": 0.4146007676
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "temperature_min",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": 0.0256971186,
+      "spearman": 0.0353789263
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "precipitation_sum",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": 0.0035588928,
+      "spearman": 0.0511089878
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "precipitation_sum",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": -0.0517032669,
+      "spearman": -0.0290549607
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "precipitation_sum",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": 0.0448394457,
+      "spearman": 0.0844832316
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "precipitation_sum",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": 0.0217401838,
+      "spearman": 0.0173700532
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "precipitation_sum",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": 0.0431123328,
+      "spearman": 0.0923338911
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "precipitation_sum",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": 0.0549248951,
+      "spearman": 0.0624139525
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "precipitation_sum",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": 0.0337678768,
+      "spearman": 0.0563814141
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "precipitation_sum",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": -0.0582217302,
+      "spearman": -0.0767777657
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "wind_speed_max",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": -0.2073329078,
+      "spearman": -0.183864129
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "wind_speed_max",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": 0.0047377441,
+      "spearman": 0.0431673228
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "wind_speed_max",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": -0.1995163738,
+      "spearman": -0.1807836482
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "wind_speed_max",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": -0.0139029165,
+      "spearman": 0.008049329
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "wind_speed_max",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": -0.2184693338,
+      "spearman": -0.1938567627
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "wind_speed_max",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": -0.0086525263,
+      "spearman": -0.0262536636
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "wind_speed_max",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": -0.2194459255,
+      "spearman": -0.1938592227
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "wind_speed_max",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": -0.0422959393,
+      "spearman": -0.032853357
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "key_rate_pct",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1062,
+      "pearson": -0.2701754732,
+      "spearman": -0.2558518328
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "key_rate_pct",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1055,
+      "pearson": 0.0225877815,
+      "spearman": 0.0172200299
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "key_rate_pct",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1061,
+      "pearson": -0.2727673482,
+      "spearman": -0.2577162105
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "key_rate_pct",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1054,
+      "pearson": -0.0135268428,
+      "spearman": -0.006602726
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "key_rate_pct",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1055,
+      "pearson": -0.2749134781,
+      "spearman": -0.2574154838
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "key_rate_pct",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1048,
+      "pearson": -0.0351063285,
+      "spearman": -0.0196399163
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "key_rate_pct",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1048,
+      "pearson": -0.2800296323,
+      "spearman": -0.2629047861
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "key_rate_pct",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1041,
+      "pearson": 0.0631852042,
+      "spearman": 0.070779423
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "usd_rub",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1055,
+      "pearson": -0.0924530895,
+      "spearman": -0.1309297318
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "usd_rub",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1048,
+      "pearson": 0.0646197658,
+      "spearman": 0.0623326681
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "usd_rub",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1054,
+      "pearson": -0.0974162659,
+      "spearman": -0.1350679367
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "usd_rub",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1047,
+      "pearson": 0.0406062177,
+      "spearman": 0.0380185279
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "usd_rub",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1048,
+      "pearson": -0.12329977,
+      "spearman": -0.1556354027
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "usd_rub",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1041,
+      "pearson": -0.0499289323,
+      "spearman": -0.0406854232
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "usd_rub",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1041,
+      "pearson": -0.1468875697,
+      "spearman": -0.1764305546
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "usd_rub",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1034,
+      "pearson": 0.0520256253,
+      "spearman": 0.0242326319
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "inflation_yoy_pct",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1005,
+      "pearson": -0.2777600311,
+      "spearman": -0.2486377894
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "inflation_yoy_pct",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 998,
+      "pearson": -0.0166105356,
+      "spearman": -0.073038327
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "inflation_yoy_pct",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1004,
+      "pearson": -0.2768839959,
+      "spearman": -0.2478330724
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "inflation_yoy_pct",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 997,
+      "pearson": 6.60687e-05,
+      "spearman": -0.0507304502
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "inflation_yoy_pct",
+      "lag": 7,
+      "mode": "levels",
+      "n": 998,
+      "pearson": -0.2729509101,
+      "spearman": -0.2437504748
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "inflation_yoy_pct",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 991,
+      "pearson": 0.0582711498,
+      "spearman": 0.0437374558
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "inflation_yoy_pct",
+      "lag": 14,
+      "mode": "levels",
+      "n": 991,
+      "pearson": -0.2729144586,
+      "spearman": -0.2413677136
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "inflation_yoy_pct",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 984,
+      "pearson": 0.0246659315,
+      "spearman": 0.0039950329
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "events_count",
+      "lag": 0,
+      "mode": "levels",
+      "n": 1065,
+      "pearson": 0.3028403923,
+      "spearman": 0.3263517047
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "events_count",
+      "lag": 0,
+      "mode": "weekly_difference",
+      "n": 1058,
+      "pearson": 0.0624407653,
+      "spearman": 0.0695657919
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "events_count",
+      "lag": 1,
+      "mode": "levels",
+      "n": 1064,
+      "pearson": 0.2682306103,
+      "spearman": 0.295297791
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "events_count",
+      "lag": 1,
+      "mode": "weekly_difference",
+      "n": 1057,
+      "pearson": 0.0696527666,
+      "spearman": 0.0807581974
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "events_count",
+      "lag": 7,
+      "mode": "levels",
+      "n": 1058,
+      "pearson": 0.28881901,
+      "spearman": 0.3259533482
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "events_count",
+      "lag": 7,
+      "mode": "weekly_difference",
+      "n": 1051,
+      "pearson": 0.0108618856,
+      "spearman": -0.0311581178
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "events_count",
+      "lag": 14,
+      "mode": "levels",
+      "n": 1051,
+      "pearson": 0.267328048,
+      "spearman": 0.3236372879
+    },
+    {
+      "target": "avg_room_price_rub",
+      "factor": "events_count",
+      "lag": 14,
+      "mode": "weekly_difference",
+      "n": 1044,
+      "pearson": -0.0278083957,
+      "spearman": -0.017144315
+    }
+  ],
+  "notes": [
+    "Timepad excluded cards: 8370; counts are cards, not visitors. Announcement dates are unavailable.",
+    "CBR availability: daily observations +1 day; monthly inflation +2 months by default, an assumption, not verified publication timestamps."
+  ]
+}

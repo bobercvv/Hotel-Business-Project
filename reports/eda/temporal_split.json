@@ -1,0 +1,64 @@
+{
+  "validation_start": "2026-09-01",
+  "train_target_cutoff": "2026-08-31",
+  "validation_months": 3,
+  "rule": "train.target_date <= cutoff; validation.origin_date >= cutoff; cutoff = validation_start - 1 day",
+  "evaluation": "Daily rolling origins; fixed training set, observed history through each origin",
+  "missing_value_policy": "Preserved; fit imputation/scaling on train only before modeling",
+  "partitions": {
+    "train": {
+      "rows": 6790,
+      "origins": 973,
+      "origin_start": "2024-01-01",
+      "origin_end": "2026-08-30",
+      "target_start": "2024-01-02",
+      "target_end": "2026-08-31",
+      "rows_with_missing_values": 420,
+      "horizon_rows": {
+        "1": 973,
+        "2": 972,
+        "3": 971,
+        "4": 970,
+        "5": 969,
+        "6": 968,
+        "7": 967
+      }
+    },
+    "validation": {
+      "rows": 616,
+      "origins": 91,
+      "origin_start": "2026-08-31",
+      "origin_end": "2026-11-29",
+      "target_start": "2026-09-01",
+      "target_end": "2026-11-30",
+      "rows_with_missing_values": 0,
+      "horizon_rows": {
+        "1": 91,
+        "2": 90,
+        "3": 89,
+        "4": 88,
+        "5": 87,
+        "6": 86,
+        "7": 85
+      }
+    },
+    "excluded": {
+      "rows": 21,
+      "origins": 6,
+      "origin_start": "2026-08-25",
+      "origin_end": "2026-08-30",
+      "target_start": "2026-09-01",
+      "target_end": "2026-09-06",
+      "rows_with_missing_values": 0,
+      "horizon_rows": {
+        "1": 0,
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        "5": 4,
+        "6": 5,
+        "7": 6
+      }
+    }
+  }
+}

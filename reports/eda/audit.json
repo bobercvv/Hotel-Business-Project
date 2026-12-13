@@ -1,0 +1,269 @@
+{
+  "status": "ready",
+  "errors": [],
+  "notes": [
+    "Timepad excluded cards: 8370; counts are cards, not visitors. Announcement dates are unavailable.",
+    "CBR availability: daily observations +1 day; monthly inflation +2 months by default, an assumption, not verified publication timestamps."
+  ],
+  "coverage": {
+    "timepad_2024-01": {
+      "status": "complete",
+      "raw_rows": 7894,
+      "used_rows": 7517
+    },
+    "timepad_2024-02": {
+      "status": "complete",
+      "raw_rows": 8261,
+      "used_rows": 7769
+    },
+    "timepad_2024-03": {
+      "status": "complete",
+      "raw_rows": 8538,
+      "used_rows": 8015
+    },
+    "timepad_2024-04": {
+      "status": "complete",
+      "raw_rows": 8830,
+      "used_rows": 8276
+    },
+    "timepad_2024-05": {
+      "status": "complete",
+      "raw_rows": 8610,
+      "used_rows": 8225
+    },
+    "timepad_2024-06": {
+      "status": "complete",
+      "raw_rows": 10405,
+      "used_rows": 9873
+    },
+    "timepad_2024-07": {
+      "status": "complete",
+      "raw_rows": 8493,
+      "used_rows": 8214
+    },
+    "timepad_2024-08": {
+      "status": "complete",
+      "raw_rows": 9400,
+      "used_rows": 8796
+    },
+    "timepad_2024-09": {
+      "status": "complete",
+      "raw_rows": 9639,
+      "used_rows": 9202
+    },
+    "timepad_2024-10": {
+      "status": "complete",
+      "raw_rows": 11102,
+      "used_rows": 10606
+    },
+    "timepad_2024-11": {
+      "status": "complete",
+      "raw_rows": 11018,
+      "used_rows": 10515
+    },
+    "timepad_2024-12": {
+      "status": "complete",
+      "raw_rows": 10944,
+      "used_rows": 10470
+    },
+    "timepad_2025-01": {
+      "status": "complete",
+      "raw_rows": 8922,
+      "used_rows": 8608
+    },
+    "timepad_2025-02": {
+      "status": "complete",
+      "raw_rows": 10581,
+      "used_rows": 10220
+    },
+    "timepad_2025-03": {
+      "status": "complete",
+      "raw_rows": 12918,
+      "used_rows": 12612
+    },
+    "timepad_2025-04": {
+      "status": "complete",
+      "raw_rows": 12352,
+      "used_rows": 12188
+    },
+    "timepad_2025-05": {
+      "status": "complete",
+      "raw_rows": 12015,
+      "used_rows": 11910
+    },
+    "timepad_2025-06": {
+      "status": "complete",
+      "raw_rows": 12254,
+      "used_rows": 12128
+    },
+    "timepad_2025-07": {
+      "status": "complete",
+      "raw_rows": 11823,
+      "used_rows": 11723
+    },
+    "timepad_2025-08": {
+      "status": "complete",
+      "raw_rows": 24399,
+      "used_rows": 24334
+    },
+    "timepad_2025-09": {
+      "status": "complete",
+      "raw_rows": 13576,
+      "used_rows": 13454
+    },
+    "timepad_2025-10": {
+      "status": "complete",
+      "raw_rows": 13556,
+      "used_rows": 13448
+    },
+    "timepad_2025-11": {
+      "status": "complete",
+      "raw_rows": 15417,
+      "used_rows": 15334
+    },
+    "timepad_2025-12": {
+      "status": "complete",
+      "raw_rows": 15149,
+      "used_rows": 15077
+    },
+    "timepad_2026-01": {
+      "status": "complete",
+      "raw_rows": 14864,
+      "used_rows": 14795
+    },
+    "timepad_2026-02": {
+      "status": "complete",
+      "raw_rows": 16912,
+      "used_rows": 16828
+    },
+    "timepad_2026-03": {
+      "status": "complete",
+      "raw_rows": 17640,
+      "used_rows": 17566
+    },
+    "timepad_2026-04": {
+      "status": "complete",
+      "raw_rows": 18324,
+      "used_rows": 18244
+    },
+    "timepad_2026-05": {
+      "status": "complete",
+      "raw_rows": 18784,
+      "used_rows": 18732
+    },
+    "timepad_2026-06": {
+      "status": "complete",
+      "raw_rows": 15987,
+      "used_rows": 15913
+    },
+    "timepad_2026-07": {
+      "status": "complete",
+      "raw_rows": 17517,
+      "used_rows": 17468
+    },
+    "timepad_2026-08": {
+      "status": "complete",
+      "raw_rows": 17203,
+      "used_rows": 17151
+    },
+    "timepad_2026-09": {
+      "status": "complete",
+      "raw_rows": 17327,
+      "used_rows": 17226
+    },
+    "timepad_2026-10": {
+      "status": "complete",
+      "raw_rows": 19036,
+      "used_rows": 18942
+    },
+    "timepad_2026-11": {
+      "status": "complete",
+      "raw_rows": 18099,
+      "used_rows": 18040
+    }
+  },
+  "input_sha256": {
+    "data/raw/consultant_calendar/calendar_2024_source.html": "535879ff4a48bcb40d4017d75f5a9be796d8c77ce8f6ea1abca0ec2d19da6ba3",
+    "data/raw/consultant_calendar/73d3ead9c0f57579.html": "a17f78da3de13d149866709607978d4fa5e247c01b711a87b97a9cc300db9319",
+    "data/raw/consultant_calendar/97b9ef23656cd6c0.html": "a17f78da3de13d149866709607978d4fa5e247c01b711a87b97a9cc300db9319",
+    "data/raw/consultant_calendar/96844a4eb3e5bf48.html": "0aa75af09b93d0d3f9f044b059b8a95752c2baec4cf5b3d6aaa90d2c580749f6",
+    "data/raw/open_meteo/moscow_weather_daily.csv": "83c511c182b29af7c7c2acc5ba0590c9bddf784e1fa537ee984142b71970f0ab",
+    "data/raw/timepad/timepad_moscow_2024_01.csv": "b89d639b9ea96fa634850083aa636ba3383f0686dd7c5b8aa4903dea32025026",
+    "data/raw/timepad/timepad_moscow_2024_01.meta.json": "a4fa64e430b10a929bb06c28a0086cc02425232194b1da10c3a5d7e1d7b83489",
+    "data/raw/timepad/timepad_moscow_2024_02.csv": "4ed14259782511fa3f765c18928065c76be739a21c5f37216664dea3efcfd7d8",
+    "data/raw/timepad/timepad_moscow_2024_02.meta.json": "15f760606feb4cc7e1ef14ead5e7e11edc8a7deee6ebbb02a643c0fdb5145978",
+    "data/raw/timepad/timepad_moscow_2024_03.csv": "59824538008fafcb01526c24f85ac0f6068b4dc75f53622527f545a746a01c4c",
+    "data/raw/timepad/timepad_moscow_2024_03.meta.json": "c4d4ad702e7e58edb6dfc387b649293a5c5b02c832dee143174cdd55b9c778fa",
+    "data/raw/timepad/timepad_moscow_2024_04.csv": "bf5fe43a1f208e1ad08e2a6f570f50355b3bbf596dbac2ee6ab540c82962a500",
+    "data/raw/timepad/timepad_moscow_2024_04.meta.json": "e4b21657b192ea7835505bf7a8f4ca1d9f8423fbfbf73d45338f6e4e0b099d7f",
+    "data/raw/timepad/timepad_moscow_2024_05.csv": "165355b1bea9852fdcdc8e7ce884a87d6ad2a44c4aef4f132a798d78615723c4",
+    "data/raw/timepad/timepad_moscow_2024_05.meta.json": "3bcaa4823606fa0a96340520592cdfd577d39933a38b0c6de433ccdf4d115ef8",
+    "data/raw/timepad/timepad_moscow_2024_06.csv": "6b8089ff42d47a57414a136a832bd537ed6463c277d2522c9bd2a46db06f9796",
+    "data/raw/timepad/timepad_moscow_2024_06.meta.json": "e6c9415c0c9e8b209c15e846716dd4014afd1436d317f9511bffae587e7c9096",
+    "data/raw/timepad/timepad_moscow_2024_07.csv": "39f227e2517a765665554c4514807b9b3cc6ff37107ca63817615b8cc0774db0",
+    "data/raw/timepad/timepad_moscow_2024_07.meta.json": "c88b371350b03e320ac4c8c01b5a3500c7503f1a5974dab159443b962a7c6f35",
+    "data/raw/timepad/timepad_moscow_2024_08.csv": "7ab0cc36979ec357e4445b24351818cfb93609c469124bbb1f84b62edab5f4d9",
+    "data/raw/timepad/timepad_moscow_2024_08.meta.json": "6908cb5a0a229acbc92bd979cf263519e289866190edce59b90e496bab5da98a",
+    "data/raw/timepad/timepad_moscow_2024_09.csv": "50f3550c261e99a9ec2491189d561b06760d4066f23c4609b1c2c3ad39ee246c",
+    "data/raw/timepad/timepad_moscow_2024_09.meta.json": "37efcfd021cf4b7c7fd80af0aaddeb4cad9da84ad0c008b20f98eeffa109d94c",
+    "data/raw/timepad/timepad_moscow_2024_10.csv": "6cc648c8fb70c0503b88675cb8f26019e86f83523c01e0ac0a3a2af12e5d2f64",
+    "data/raw/timepad/timepad_moscow_2024_10.meta.json": "42b7d573a0b909d2a2f6eeac9a5de7ffd308828b2d0c0b4c99939cde27063928",
+    "data/raw/timepad/timepad_moscow_2024_11.csv": "98f4baf47312ed454eda34c32ef38ff97cf97e44e70e4ca8970f348d20ebfbb2",
+    "data/raw/timepad/timepad_moscow_2024_11.meta.json": "f4b2db73411231c2d30b60ec62cce0b4700b2b72b7848b78121aff712734a83f",
+    "data/raw/timepad/timepad_moscow_2024_12.csv": "2d7f045dc3e02fe7173550c456ce31b7ee6d468c35cf9e5ab198ca752b0f67d7",
+    "data/raw/timepad/timepad_moscow_2024_12.meta.json": "9d252702ebb856c0b03089362118ecff3b4721cd29ff01c6dd69a966f11e0b9a",
+    "data/raw/timepad/timepad_moscow_2025_01.csv": "48fde93c6be77f7a8d05e34309291058fb7db3da4323e1a6f9b8c0ad7221b159",
+    "data/raw/timepad/timepad_moscow_2025_01.meta.json": "150a96443737d412c1ed13005baac37808e58b99afb3cc0f04d2fcb834dfa589",
+    "data/raw/timepad/timepad_moscow_2025_02.csv": "ea6cdd597528b0d7a808fa0580504d5ab15df7b18b7840f5ee839e625a1e1b6b",
+    "data/raw/timepad/timepad_moscow_2025_02.meta.json": "61d2d1e008dbd7fb44cc7b5ceb2b293f2718960ac573dd070812646c87935fa0",
+    "data/raw/timepad/timepad_moscow_2025_03.csv": "9a1b330c0fa9407d678b0e75261d23e5c3aa428845c705c57643723c388f0b2b",
+    "data/raw/timepad/timepad_moscow_2025_03.meta.json": "053e388881709af991140a9ec7bd7fb16f7cacd712efc9375750ea9d236e73f7",
+    "data/raw/timepad/timepad_moscow_2025_04.csv": "84d0f4017197977d4ecb4211e886ba990b4eb916e42b71aee2a81ca1a5e0ee32",
+    "data/raw/timepad/timepad_moscow_2025_04.meta.json": "b64d36a1508a4aba5eafc2ad9e3f3989daf8b02efedac785b522718488d75d9e",
+    "data/raw/timepad/timepad_moscow_2025_05.csv": "6f1a573239ee7f7dad7f5c804f8211d5eb5dc6493b8e9de736969a83f9f0b436",
+    "data/raw/timepad/timepad_moscow_2025_05.meta.json": "edc6295356b4b49762eecc729884369af6b4406483efc46a3b1cd70016840967",
+    "data/raw/timepad/timepad_moscow_2025_06.csv": "b9ff9001d828a8c4ac58c1a09be5e960d501dddf86006f9e14a9e5b9a20a18c4",
+    "data/raw/timepad/timepad_moscow_2025_06.meta.json": "43822bbc437e10fff6ed301caa0bb518a4da434875ebef87a0ec5589bda6c756",
+    "data/raw/timepad/timepad_moscow_2025_07.csv": "04364f753000554695eba68b9f4cdff48046875db0d11d7b3da6a04be05f117b",
+    "data/raw/timepad/timepad_moscow_2025_07.meta.json": "7f9e7d7acea79dee5734e6128f921d416c3a6f050d530bf028404b6376836fc8",
+    "data/raw/timepad/timepad_moscow_2025_08.csv": "2e36f089f9053db2eff09cd5a0e699e70128d87f8c088e78ceab67fd8d9d78d0",
+    "data/raw/timepad/timepad_moscow_2025_08.meta.json": "143de7536c965c6d1b11809c8c072659e6a17ceb1e5e29ba0c493027fa8e7d35",
+    "data/raw/timepad/timepad_moscow_2025_09.csv": "f8d0e0c74b60405841673af65ba33a280d37bbff9c3fd1996b824dd70450bc1c",
+    "data/raw/timepad/timepad_moscow_2025_09.meta.json": "f62674d59e7ba73af06652a1cc9730ac450bb624c95576801ba0f32983a07b0d",
+    "data/raw/timepad/timepad_moscow_2025_10.csv": "5658a4bf24508b8c3ef3f9821b97a8bf7cfacf4afaa6e585c5e18e178e3b4e4b",
+    "data/raw/timepad/timepad_moscow_2025_10.meta.json": "91abbf37115ab54cc1feac888ba92db03be9e27a5430c74709fd9a199ca4d36c",
+    "data/raw/timepad/timepad_moscow_2025_11.csv": "950231261b26d1169b11e5479f631a46cc29d4aef63776f9673e1d52e53e4639",
+    "data/raw/timepad/timepad_moscow_2025_11.meta.json": "8ddf92a13617c979c8f3690de0fea51e0c34efa3627e89d56abdbbd5db11b1fb",
+    "data/raw/timepad/timepad_moscow_2025_12.csv": "40bc63d8de48ad498fc8fef7b5ea2a3afde57c2db6822069ef44fc0abe6135d2",
+    "data/raw/timepad/timepad_moscow_2025_12.meta.json": "1fb7e49b77519c1c08941a7c99a061fe79bdf48754d3bb75d61641e3fd98a234",
+    "data/raw/timepad/timepad_moscow_2026_01.csv": "8fc58ef2c29684a2963967566533aca947a782e606136720f1c9892ada819f2c",
+    "data/raw/timepad/timepad_moscow_2026_01.meta.json": "fb1b6268f25c81a6702ae9d8b7967f452f73362c00aca4cd411d368502f0c222",
+    "data/raw/timepad/timepad_moscow_2026_02.csv": "65f342d45493828dd2971032512b789ee4fbb0f1011dc5dc56c1283b05061372",
+    "data/raw/timepad/timepad_moscow_2026_02.meta.json": "8d46665b70516cda74dc6ba17de86a30a627a3f07c213a403821a5078a3f97c7",
+    "data/raw/timepad/timepad_moscow_2026_03.csv": "aab8c0f03a7877ab973bc4714b31a3939bdc6bbf7abca22f96662869d1daf910",
+    "data/raw/timepad/timepad_moscow_2026_03.meta.json": "d8bd6327a81517d5589fe6abd079d2d39e1a2017efeaaf96c8af4ca4809de01b",
+    "data/raw/timepad/timepad_moscow_2026_04.csv": "7c8d196ee1af7ac05f7bc725555fe0c34d4c724705ae20cf429053ff6790b82e",
+    "data/raw/timepad/timepad_moscow_2026_04.meta.json": "e5b629dc35a52e0d69837bf7ddb9462521e2e81450621c896dccd8d723a490ca",
+    "data/raw/timepad/timepad_moscow_2026_05.csv": "13043fd2266bc6f9f8c2f91b3c1c693b4b94713f93832452325b36c6d1bb7564",
+    "data/raw/timepad/timepad_moscow_2026_05.meta.json": "c5f4e90dd2724bb7cd7526fcbdd7133a82693698d941b3b5f8441a5f49df606a",
+    "data/raw/timepad/timepad_moscow_2026_06.csv": "9bc9bff634a0ee4d9f2f8183a814f95c61b574d82b18f2329f8b818183d50548",
+    "data/raw/timepad/timepad_moscow_2026_06.meta.json": "e0d78645c02cf0ea9999f7efa588eba1069dcab58a2fb0625e1b841484f23b51",
+    "data/raw/timepad/timepad_moscow_2026_07.csv": "b85279b348bcb6adaa97a6f53196ad8c00a759953fb70d5243dd5a6c376fb490",
+    "data/raw/timepad/timepad_moscow_2026_07.meta.json": "998ee26cd31491414ac4088bf2563b9561d592c5b110fe797b8275fec57fbf86",
+    "data/raw/timepad/timepad_moscow_2026_08.csv": "bf5c86a1174f67a70eb8e017a0bf1c69ca4a2e259dee285fab3f1603263b6acd",
+    "data/raw/timepad/timepad_moscow_2026_08.meta.json": "1fd8e3d3f650a797b9cb65d1be4b3780211f2eb7ec8f5c86ca25578e71b8a30d",
+    "data/raw/timepad/timepad_moscow_2026_09.csv": "8a451455eb0f9bd842e9de118b6e15a33d8f7e8535d5db54c062b9ffdff2479b",
+    "data/raw/timepad/timepad_moscow_2026_09.meta.json": "d04e946e34dbc7c2127c157de1fa10568f6f755b56df3552a27561db4aa16192",
+    "data/raw/timepad/timepad_moscow_2026_10.csv": "776478a51f134e26aded37d51b25a791c89402695568380e8d3a7b2a6587df2e",
+    "data/raw/timepad/timepad_moscow_2026_10.meta.json": "8ba9ab571bd8c0ad247e46e43fc933dd8513af40b7e49002207eb25f47b12900",
+    "data/raw/timepad/timepad_moscow_2026_11.csv": "db1d193116022e8c78678294bb2d09011af5493d7f8b5b49d94b9ccb1b263dc7",
+    "data/raw/timepad/timepad_moscow_2026_11.meta.json": "ca6bc6e2e44fc8addff6076af161803592f7a0c15a248f2accb3de024466dc54",
+    "data/raw/cbr/key_rate.csv": "bd9b5446823e3125b0beff4e7a9b81f61e13dddbd55ff6210d980b422f0fe753",
+    "data/raw/cbr/usd_rub.csv": "5309212c7eb875d4ede2eab0d6f9f5b7ec98c6677093f8d099b0f6c498ac004d",
+    "data/raw/cbr/inflation_monthly.csv": "3b58beba207a95aaa0e4e406157e28a69481615a7c81ffe92618e8b6d4363a7c",
+    "config/synthetic_hotel.json": "4e19b29e4d5dc157829485481f204904c6905212a58c6f67a2964d2af74fdb90",
+    "data\\raw\\synthetic_hotel\\hotel_history.csv": "321b5541c0a149a482a652cf0ba3d73202eb83e8a49dfda1fb2ab822fea10576"
+  },
+  "days": 1065,
+  "hotel_rows_outside_period": 0
+}

@@ -1,0 +1,1027 @@
+{
+  "mode": "refresh",
+  "start": "2024-01-01",
+  "end": "2026-11-30",
+  "synthetic": true,
+  "python": "3.13.7",
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0",
+    "streamlit": "1.68.0",
+    "plotly": "7.2.0",
+    "beautifulsoup4": "4.15.0",
+    "tzdata": "2026.5"
+  },
+  "code_sha256": {
+    "src/run_analytics.py": "dcf7249700a598711462e4cc381faa0c87b4c0802efdacd4547fae50f41973ae",
+    "src/eda_pipeline.py": "e34cd7e06c6a614467b01328a0d01a40584fa6b995102b631f79c6de5ac34f5d",
+    "src/synthetic_inputs.py": "8044b37752e8d5a33e08521e2c8d5f6058dc05142007038d214df09537c01dc5",
+    "src/common.py": "3d71cf45bc1de774c41367b7af45ee0810720d76b5fd219737eb89223396bd56",
+    "src/forecasting/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/forecasting/evaluation.py": "f9333fc075551e2f7b4810f10081b3e3bf153bede871679a10f2999447c11daa",
+    "src/forecasting/mart.py": "b164338a6a9935d7eea224bb7aa0d790c5c156d145cbe4c530249fcdadbe8c51",
+    "src/forecasting/models.py": "9b133718e646575939aa085e2f4991a886cded976a618ed11516fa07200df279"
+  },
+  "input_sha256": {
+    "data/raw/consultant_calendar/calendar_2024_source.html": "535879ff4a48bcb40d4017d75f5a9be796d8c77ce8f6ea1abca0ec2d19da6ba3",
+    "data/raw/consultant_calendar/73d3ead9c0f57579.html": "a17f78da3de13d149866709607978d4fa5e247c01b711a87b97a9cc300db9319",
+    "data/raw/consultant_calendar/97b9ef23656cd6c0.html": "a17f78da3de13d149866709607978d4fa5e247c01b711a87b97a9cc300db9319",
+    "data/raw/consultant_calendar/96844a4eb3e5bf48.html": "0aa75af09b93d0d3f9f044b059b8a95752c2baec4cf5b3d6aaa90d2c580749f6",
+    "data/raw/open_meteo/moscow_weather_daily.csv": "83c511c182b29af7c7c2acc5ba0590c9bddf784e1fa537ee984142b71970f0ab",
+    "data/raw/timepad/timepad_moscow_2024_01.csv": "b89d639b9ea96fa634850083aa636ba3383f0686dd7c5b8aa4903dea32025026",
+    "data/raw/timepad/timepad_moscow_2024_01.meta.json": "a4fa64e430b10a929bb06c28a0086cc02425232194b1da10c3a5d7e1d7b83489",
+    "data/raw/timepad/timepad_moscow_2024_02.csv": "4ed14259782511fa3f765c18928065c76be739a21c5f37216664dea3efcfd7d8",
+    "data/raw/timepad/timepad_moscow_2024_02.meta.json": "15f760606feb4cc7e1ef14ead5e7e11edc8a7deee6ebbb02a643c0fdb5145978",
+    "data/raw/timepad/timepad_moscow_2024_03.csv": "59824538008fafcb01526c24f85ac0f6068b4dc75f53622527f545a746a01c4c",
+    "data/raw/timepad/timepad_moscow_2024_03.meta.json": "c4d4ad702e7e58edb6dfc387b649293a5c5b02c832dee143174cdd55b9c778fa",
+    "data/raw/timepad/timepad_moscow_2024_04.csv": "bf5fe43a1f208e1ad08e2a6f570f50355b3bbf596dbac2ee6ab540c82962a500",
+    "data/raw/timepad/timepad_moscow_2024_04.meta.json": "e4b21657b192ea7835505bf7a8f4ca1d9f8423fbfbf73d45338f6e4e0b099d7f",
+    "data/raw/timepad/timepad_moscow_2024_05.csv": "165355b1bea9852fdcdc8e7ce884a87d6ad2a44c4aef4f132a798d78615723c4",
+    "data/raw/timepad/timepad_moscow_2024_05.meta.json": "3bcaa4823606fa0a96340520592cdfd577d39933a38b0c6de433ccdf4d115ef8",
+    "data/raw/timepad/timepad_moscow_2024_06.csv": "6b8089ff42d47a57414a136a832bd537ed6463c277d2522c9bd2a46db06f9796",
+    "data/raw/timepad/timepad_moscow_2024_06.meta.json": "e6c9415c0c9e8b209c15e846716dd4014afd1436d317f9511bffae587e7c9096",
+    "data/raw/timepad/timepad_moscow_2024_07.csv": "39f227e2517a765665554c4514807b9b3cc6ff37107ca63817615b8cc0774db0",
+    "data/raw/timepad/timepad_moscow_2024_07.meta.json": "c88b371350b03e320ac4c8c01b5a3500c7503f1a5974dab159443b962a7c6f35",
+    "data/raw/timepad/timepad_moscow_2024_08.csv": "7ab0cc36979ec357e4445b24351818cfb93609c469124bbb1f84b62edab5f4d9",
+    "data/raw/timepad/timepad_moscow_2024_08.meta.json": "6908cb5a0a229acbc92bd979cf263519e289866190edce59b90e496bab5da98a",
+    "data/raw/timepad/timepad_moscow_2024_09.csv": "50f3550c261e99a9ec2491189d561b06760d4066f23c4609b1c2c3ad39ee246c",
+    "data/raw/timepad/timepad_moscow_2024_09.meta.json": "37efcfd021cf4b7c7fd80af0aaddeb4cad9da84ad0c008b20f98eeffa109d94c",
+    "data/raw/timepad/timepad_moscow_2024_10.csv": "6cc648c8fb70c0503b88675cb8f26019e86f83523c01e0ac0a3a2af12e5d2f64",
+    "data/raw/timepad/timepad_moscow_2024_10.meta.json": "42b7d573a0b909d2a2f6eeac9a5de7ffd308828b2d0c0b4c99939cde27063928",
+    "data/raw/timepad/timepad_moscow_2024_11.csv": "98f4baf47312ed454eda34c32ef38ff97cf97e44e70e4ca8970f348d20ebfbb2",
+    "data/raw/timepad/timepad_moscow_2024_11.meta.json": "f4b2db73411231c2d30b60ec62cce0b4700b2b72b7848b78121aff712734a83f",
+    "data/raw/timepad/timepad_moscow_2024_12.csv": "2d7f045dc3e02fe7173550c456ce31b7ee6d468c35cf9e5ab198ca752b0f67d7",
+    "data/raw/timepad/timepad_moscow_2024_12.meta.json": "9d252702ebb856c0b03089362118ecff3b4721cd29ff01c6dd69a966f11e0b9a",
+    "data/raw/timepad/timepad_moscow_2025_01.csv": "48fde93c6be77f7a8d05e34309291058fb7db3da4323e1a6f9b8c0ad7221b159",
+    "data/raw/timepad/timepad_moscow_2025_01.meta.json": "150a96443737d412c1ed13005baac37808e58b99afb3cc0f04d2fcb834dfa589",
+    "data/raw/timepad/timepad_moscow_2025_02.csv": "ea6cdd597528b0d7a808fa0580504d5ab15df7b18b7840f5ee839e625a1e1b6b",
+    "data/raw/timepad/timepad_moscow_2025_02.meta.json": "61d2d1e008dbd7fb44cc7b5ceb2b293f2718960ac573dd070812646c87935fa0",
+    "data/raw/timepad/timepad_moscow_2025_03.csv": "9a1b330c0fa9407d678b0e75261d23e5c3aa428845c705c57643723c388f0b2b",
+    "data/raw/timepad/timepad_moscow_2025_03.meta.json": "053e388881709af991140a9ec7bd7fb16f7cacd712efc9375750ea9d236e73f7",
+    "data/raw/timepad/timepad_moscow_2025_04.csv": "84d0f4017197977d4ecb4211e886ba990b4eb916e42b71aee2a81ca1a5e0ee32",
+    "data/raw/timepad/timepad_moscow_2025_04.meta.json": "b64d36a1508a4aba5eafc2ad9e3f3989daf8b02efedac785b522718488d75d9e",
+    "data/raw/timepad/timepad_moscow_2025_05.csv": "6f1a573239ee7f7dad7f5c804f8211d5eb5dc6493b8e9de736969a83f9f0b436",
+    "data/raw/timepad/timepad_moscow_2025_05.meta.json": "edc6295356b4b49762eecc729884369af6b4406483efc46a3b1cd70016840967",
+    "data/raw/timepad/timepad_moscow_2025_06.csv": "b9ff9001d828a8c4ac58c1a09be5e960d501dddf86006f9e14a9e5b9a20a18c4",
+    "data/raw/timepad/timepad_moscow_2025_06.meta.json": "43822bbc437e10fff6ed301caa0bb518a4da434875ebef87a0ec5589bda6c756",
+    "data/raw/timepad/timepad_moscow_2025_07.csv": "04364f753000554695eba68b9f4cdff48046875db0d11d7b3da6a04be05f117b",
+    "data/raw/timepad/timepad_moscow_2025_07.meta.json": "7f9e7d7acea79dee5734e6128f921d416c3a6f050d530bf028404b6376836fc8",
+    "data/raw/timepad/timepad_moscow_2025_08.csv": "2e36f089f9053db2eff09cd5a0e699e70128d87f8c088e78ceab67fd8d9d78d0",
+    "data/raw/timepad/timepad_moscow_2025_08.meta.json": "143de7536c965c6d1b11809c8c072659e6a17ceb1e5e29ba0c493027fa8e7d35",
+    "data/raw/timepad/timepad_moscow_2025_09.csv": "f8d0e0c74b60405841673af65ba33a280d37bbff9c3fd1996b824dd70450bc1c",
+    "data/raw/timepad/timepad_moscow_2025_09.meta.json": "f62674d59e7ba73af06652a1cc9730ac450bb624c95576801ba0f32983a07b0d",
+    "data/raw/timepad/timepad_moscow_2025_10.csv": "5658a4bf24508b8c3ef3f9821b97a8bf7cfacf4afaa6e585c5e18e178e3b4e4b",
+    "data/raw/timepad/timepad_moscow_2025_10.meta.json": "91abbf37115ab54cc1feac888ba92db03be9e27a5430c74709fd9a199ca4d36c",
+    "data/raw/timepad/timepad_moscow_2025_11.csv": "950231261b26d1169b11e5479f631a46cc29d4aef63776f9673e1d52e53e4639",
+    "data/raw/timepad/timepad_moscow_2025_11.meta.json": "8ddf92a13617c979c8f3690de0fea51e0c34efa3627e89d56abdbbd5db11b1fb",
+    "data/raw/timepad/timepad_moscow_2025_12.csv": "40bc63d8de48ad498fc8fef7b5ea2a3afde57c2db6822069ef44fc0abe6135d2",
+    "data/raw/timepad/timepad_moscow_2025_12.meta.json": "1fb7e49b77519c1c08941a7c99a061fe79bdf48754d3bb75d61641e3fd98a234",
+    "data/raw/timepad/timepad_moscow_2026_01.csv": "8fc58ef2c29684a2963967566533aca947a782e606136720f1c9892ada819f2c",
+    "data/raw/timepad/timepad_moscow_2026_01.meta.json": "fb1b6268f25c81a6702ae9d8b7967f452f73362c00aca4cd411d368502f0c222",
+    "data/raw/timepad/timepad_moscow_2026_02.csv": "65f342d45493828dd2971032512b789ee4fbb0f1011dc5dc56c1283b05061372",
+    "data/raw/timepad/timepad_moscow_2026_02.meta.json": "8d46665b70516cda74dc6ba17de86a30a627a3f07c213a403821a5078a3f97c7",
+    "data/raw/timepad/timepad_moscow_2026_03.csv": "aab8c0f03a7877ab973bc4714b31a3939bdc6bbf7abca22f96662869d1daf910",
+    "data/raw/timepad/timepad_moscow_2026_03.meta.json": "d8bd6327a81517d5589fe6abd079d2d39e1a2017efeaaf96c8af4ca4809de01b",
+    "data/raw/timepad/timepad_moscow_2026_04.csv": "7c8d196ee1af7ac05f7bc725555fe0c34d4c724705ae20cf429053ff6790b82e",
+    "data/raw/timepad/timepad_moscow_2026_04.meta.json": "e5b629dc35a52e0d69837bf7ddb9462521e2e81450621c896dccd8d723a490ca",
+    "data/raw/timepad/timepad_moscow_2026_05.csv": "13043fd2266bc6f9f8c2f91b3c1c693b4b94713f93832452325b36c6d1bb7564",
+    "data/raw/timepad/timepad_moscow_2026_05.meta.json": "c5f4e90dd2724bb7cd7526fcbdd7133a82693698d941b3b5f8441a5f49df606a",
+    "data/raw/timepad/timepad_moscow_2026_06.csv": "9bc9bff634a0ee4d9f2f8183a814f95c61b574d82b18f2329f8b818183d50548",
+    "data/raw/timepad/timepad_moscow_2026_06.meta.json": "e0d78645c02cf0ea9999f7efa588eba1069dcab58a2fb0625e1b841484f23b51",
+    "data/raw/timepad/timepad_moscow_2026_07.csv": "b85279b348bcb6adaa97a6f53196ad8c00a759953fb70d5243dd5a6c376fb490",
+    "data/raw/timepad/timepad_moscow_2026_07.meta.json": "998ee26cd31491414ac4088bf2563b9561d592c5b110fe797b8275fec57fbf86",
+    "data/raw/timepad/timepad_moscow_2026_08.csv": "bf5c86a1174f67a70eb8e017a0bf1c69ca4a2e259dee285fab3f1603263b6acd",
+    "data/raw/timepad/timepad_moscow_2026_08.meta.json": "1fd8e3d3f650a797b9cb65d1be4b3780211f2eb7ec8f5c86ca25578e71b8a30d",
+    "data/raw/timepad/timepad_moscow_2026_09.csv": "8a451455eb0f9bd842e9de118b6e15a33d8f7e8535d5db54c062b9ffdff2479b",
+    "data/raw/timepad/timepad_moscow_2026_09.meta.json": "d04e946e34dbc7c2127c157de1fa10568f6f755b56df3552a27561db4aa16192",
+    "data/raw/timepad/timepad_moscow_2026_10.csv": "776478a51f134e26aded37d51b25a791c89402695568380e8d3a7b2a6587df2e",
+    "data/raw/timepad/timepad_moscow_2026_10.meta.json": "8ba9ab571bd8c0ad247e46e43fc933dd8513af40b7e49002207eb25f47b12900",
+    "data/raw/timepad/timepad_moscow_2026_11.csv": "db1d193116022e8c78678294bb2d09011af5493d7f8b5b49d94b9ccb1b263dc7",
+    "data/raw/timepad/timepad_moscow_2026_11.meta.json": "ca6bc6e2e44fc8addff6076af161803592f7a0c15a248f2accb3de024466dc54",
+    "data/raw/cbr/key_rate.csv": "bd9b5446823e3125b0beff4e7a9b81f61e13dddbd55ff6210d980b422f0fe753",
+    "data/raw/cbr/usd_rub.csv": "5309212c7eb875d4ede2eab0d6f9f5b7ec98c6677093f8d099b0f6c498ac004d",
+    "data/raw/cbr/inflation_monthly.csv": "3b58beba207a95aaa0e4e406157e28a69481615a7c81ffe92618e8b6d4363a7c",
+    "config/synthetic_hotel.json": "4e19b29e4d5dc157829485481f204904c6905212a58c6f67a2964d2af74fdb90",
+    "data/raw/synthetic_hotel/hotel_history.csv": "321b5541c0a149a482a652cf0ba3d73202eb83e8a49dfda1fb2ab822fea10576"
+  },
+  "run_id": "e45cdea9c8bf83ec56c5233c",
+  "cv_months": [
+    "2026-05",
+    "2026-06",
+    "2026-07"
+  ],
+  "cv": [
+    {
+      "target": "occupancy_pct",
+      "model_id": "naive",
+      "params": {},
+      "fold_mae_by_horizon": [
+        [
+          5.009980749854198,
+          5.171155027851408,
+          5.133860587521001,
+          5.083960933500797,
+          5.2573709101783415,
+          5.272449372375562,
+          5.401694494190426
+        ],
+        [
+          3.7329257812448504,
+          3.80511725740348,
+          3.74583034317791,
+          3.772615011835563,
+          3.5873035872290826,
+          3.0323600011860936,
+          3.112831320281374
+        ],
+        [
+          3.0534778137961847,
+          3.0674259531180055,
+          3.079976682906096,
+          3.082810135893514,
+          3.1326089236704693,
+          3.083071479743675,
+          3.1967511289920556
+        ]
+      ],
+      "mae": 3.943598928378576
+    },
+    {
+      "target": "occupancy_pct",
+      "model_id": "ridge",
+      "params": {
+        "alpha": 0.1
+      },
+      "fold_mae_by_horizon": [
+        [
+          3.290066912955046,
+          3.4699734336327226,
+          3.4584451953772675,
+          4.115058704167734,
+          3.633627987621657,
+          3.1996477652218265,
+          3.236708712255528
+        ],
+        [
+          2.8617900493539157,
+          2.54617203960309,
+          2.1949738599220017,
+          2.4714605118398887,
+          2.3098116394767816,
+          2.1083472802142444,
+          2.5443246384139417
+        ],
+        [
+          2.411138918729129,
+          2.3699466538240497,
+          2.6008263151090847,
+          2.3282892941127065,
+          2.072229147049227,
+          2.1518965097707317,
+          2.0060764909186553
+        ]
+      ],
+      "mae": 2.7324196218842487
+    },
+    {
+      "target": "occupancy_pct",
+      "model_id": "ridge",
+      "params": {
+        "alpha": 1
+      },
+      "fold_mae_by_horizon": [
+        [
+          3.260919204817946,
+          3.4431589116867607,
+          3.407536459360312,
+          4.003929762130115,
+          3.6111167845995604,
+          3.238349570294664,
+          3.2367072220278716
+        ],
+        [
+          2.764786894849007,
+          2.537080444667423,
+          2.190043522789307,
+          2.4673485229742065,
+          2.3486024047144203,
+          2.1482876632443744,
+          2.630232633370977
+        ],
+        [
+          2.360751458237588,
+          2.3791627002348728,
+          2.52473280889159,
+          2.30557897270872,
+          2.055970083863338,
+          2.1311134251764754,
+          2.002520813371075
+        ]
+      ],
+      "mae": 2.716568107810029
+    },
+    {
+      "target": "occupancy_pct",
+      "model_id": "ridge",
+      "params": {
+        "alpha": 10
+      },
+      "fold_mae_by_horizon": [
+        [
+          3.338303327204146,
+          3.491029743568309,
+          3.488555280474472,
+          4.0467651231147475,
+          3.771926935719591,
+          3.4673526603695515,
+          3.305042676655639
+        ],
+        [
+          2.521232746961383,
+          2.434412226606897,
+          2.1438441416630973,
+          2.382602666538613,
+          2.286437811937549,
+          2.169270013702059,
+          2.6120261093341806
+        ],
+        [
+          2.270011748660514,
+          2.3100340701252566,
+          2.4200569004731447,
+          2.295255341499115,
+          2.0210800743058988,
+          2.1813301358282327,
+          2.070722250212745
+        ]
+      ],
+      "mae": 2.7155853326169117
+    },
+    {
+      "target": "occupancy_pct",
+      "model_id": "ridge",
+      "params": {
+        "alpha": 100
+      },
+      "fold_mae_by_horizon": [
+        [
+          3.4639190675159437,
+          3.6667922791705694,
+          3.659090736139011,
+          4.0521614823239664,
+          4.074107945199843,
+          3.8609086984183043,
+          3.6151380002796314
+        ],
+        [
+          2.3466004314618827,
+          2.3333223120407656,
+          2.217910764804763,
+          2.3296032276566603,
+          2.2581060377768227,
+          2.135933711911396,
+          2.465648484590469
+        ],
+        [
+          2.2030284848750927,
+          2.205602406979758,
+          2.2825620868156706,
+          2.2667481867270416,
+          2.205462422458472,
+          2.365277393715395,
+          2.255653930832164
+        ]
+      ],
+      "mae": 2.7744560996044587
+    },
+    {
+      "target": "occupancy_pct",
+      "model_id": "boost",
+      "params": {
+        "max_leaf_nodes": 7,
+        "l2_regularization": 0
+      },
+      "fold_mae_by_horizon": [
+        [
+          3.5643880847807816,
+          3.83473268568064,
+          3.566393630916661,
+          3.7181737465415425,
+          3.8317474033036945,
+          3.46861520313709,
+          3.668896257855692
+        ],
+        [
+          2.595082205064593,
+          2.588459602346187,
+          2.5941576194983407,
+          2.580810920085081,
+          2.7758266658777506,
+          2.160459627281451,
+          2.3621525087180277
+        ],
+        [
+          2.7249168786806415,
+          2.373125098238331,
+          2.4704903703513437,
+          1.955656467694411,
+          2.149409627344344,
+          2.8621545951207548,
+          2.7122314648434913
+        ]
+      ],
+      "mae": 2.8837086030171837
+    },
+    {
+      "target": "occupancy_pct",
+      "model_id": "boost",
+      "params": {
+        "max_leaf_nodes": 7,
+        "l2_regularization": 1
+      },
+      "fold_mae_by_horizon": [
+        [
+          3.650151423398219,
+          3.8845204144108982,
+          3.561402512385236,
+          3.75017567151104,
+          3.7108428559718503,
+          3.517437689581631,
+          3.7948475942408813
+        ],
+        [
+          2.5126371422555773,
+          2.513298820654268,
+          2.641062848380097,
+          2.5282850588310795,
+          2.6452715768733457,
+          2.2070848922851303,
+          2.526895696964541
+        ],
+        [
+          2.608804304047642,
+          2.4445905968762935,
+          2.4562162902660787,
+          1.8854612309794727,
+          2.338358389277399,
+          2.885692274393169,
+          2.900031376107732
+        ]
+      ],
+      "mae": 2.903003269509123
+    },
+    {
+      "target": "occupancy_pct",
+      "model_id": "boost",
+      "params": {
+        "max_leaf_nodes": 15,
+        "l2_regularization": 0
+      },
+      "fold_mae_by_horizon": [
+        [
+          3.6820084049776236,
+          3.7098375997400788,
+          3.50338744422216,
+          3.897611833740913,
+          3.9259024064007155,
+          3.5027195779507783,
+          3.711856509509445
+        ],
+        [
+          2.831795316343269,
+          2.5291352230212105,
+          2.5042001915546868,
+          2.8768423205007414,
+          2.467028504018731,
+          2.32967749510562,
+          2.291257112713641
+        ],
+        [
+          2.8032046306256393,
+          2.3944213728300188,
+          2.415038810913479,
+          1.886038799284022,
+          2.3331969011840097,
+          2.82400625355046,
+          2.771111262038285
+        ]
+      ],
+      "mae": 2.9138227604869296
+    },
+    {
+      "target": "occupancy_pct",
+      "model_id": "boost",
+      "params": {
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1
+      },
+      "fold_mae_by_horizon": [
+        [
+          3.6877204266484136,
+          3.858240893053883,
+          3.441928515116403,
+          3.8066058809537755,
+          3.8962017764180783,
+          3.463058526673934,
+          3.6740949700756316
+        ],
+        [
+          2.9342564151212303,
+          2.550288947658323,
+          2.786903196224013,
+          2.8945389898360796,
+          2.489831201065203,
+          2.3357925964253057,
+          2.4703849222561254
+        ],
+        [
+          2.7825873140344575,
+          2.36005817086633,
+          2.4401588779362813,
+          1.8442114230997666,
+          2.457132864114367,
+          2.9148613503317526,
+          2.607318693768313
+        ]
+      ],
+      "mae": 2.937913140556079
+    },
+    {
+      "target": "avg_room_price_rub",
+      "model_id": "naive",
+      "params": {},
+      "fold_mae_by_horizon": [
+        [
+          465.3374526211854,
+          480.1864394197628,
+          487.221708895561,
+          468.0013940286517,
+          478.98796135958605,
+          485.81076661842485,
+          481.79683953146923
+        ],
+        [
+          418.7459539064022,
+          426.9906036445667,
+          428.38330425192936,
+          443.9428319542463,
+          457.64093666528424,
+          429.897249068284,
+          427.0368478529211
+        ],
+        [
+          392.73381250517394,
+          398.3872099294501,
+          394.26968889976706,
+          405.5011020967272,
+          417.7121485218339,
+          417.5042314152119,
+          429.9520305863562
+        ]
+      ],
+      "mae": 439.8114530367999
+    },
+    {
+      "target": "avg_room_price_rub",
+      "model_id": "ridge",
+      "params": {
+        "alpha": 0.1
+      },
+      "fold_mae_by_horizon": [
+        [
+          326.8254390168658,
+          345.00117663316524,
+          332.8659113416834,
+          352.7609313164365,
+          362.2933837648351,
+          362.3824947967873,
+          344.21466949289345
+        ],
+        [
+          369.6327146499482,
+          355.8936865149258,
+          314.51239120552464,
+          320.85083976596246,
+          308.8660707643825,
+          275.1337023911011,
+          288.09305502997717
+        ],
+        [
+          357.2491621096295,
+          329.3673898776786,
+          302.0792883005933,
+          268.3539119973907,
+          257.0485503868768,
+          302.1285957334002,
+          327.7368400851268
+        ]
+      ],
+      "mae": 323.9662002464373
+    },
+    {
+      "target": "avg_room_price_rub",
+      "model_id": "ridge",
+      "params": {
+        "alpha": 1
+      },
+      "fold_mae_by_horizon": [
+        [
+          328.5169756443906,
+          348.9095057900694,
+          330.3547536122664,
+          350.5279577366825,
+          366.8585240151611,
+          375.87657576455507,
+          350.2008151483952
+        ],
+        [
+          349.02528538557254,
+          343.6491101082006,
+          310.2676483754063,
+          323.8671111197589,
+          306.9791305632107,
+          272.3368707738422,
+          287.4671292647585
+        ],
+        [
+          355.9472321428777,
+          332.6561926239437,
+          296.8501952645755,
+          264.42880486409985,
+          253.18281364332142,
+          300.2801893049486,
+          318.93525059618764
+        ]
+      ],
+      "mae": 322.2437177020107
+    },
+    {
+      "target": "avg_room_price_rub",
+      "model_id": "ridge",
+      "params": {
+        "alpha": 10
+      },
+      "fold_mae_by_horizon": [
+        [
+          334.27911974691966,
+          353.92874978049224,
+          333.7518794117504,
+          352.82104416133404,
+          363.4502335769492,
+          374.73699945281965,
+          350.5040968471205
+        ],
+        [
+          320.7180245757625,
+          321.1252593933815,
+          305.9296599251399,
+          344.07063489960154,
+          308.6755918961235,
+          276.6565222393616,
+          283.0180475479082
+        ],
+        [
+          347.31810620466337,
+          331.1539749614467,
+          290.84743243299044,
+          265.7212340380428,
+          253.8489260016946,
+          298.1264882088413,
+          299.285183678172
+        ]
+      ],
+      "mae": 319.52224804669123
+    },
+    {
+      "target": "avg_room_price_rub",
+      "model_id": "ridge",
+      "params": {
+        "alpha": 100
+      },
+      "fold_mae_by_horizon": [
+        [
+          338.70867512284195,
+          355.6503788150587,
+          331.91053703455145,
+          350.94105493108617,
+          346.87059314016346,
+          340.9435630603832,
+          329.21526972971776
+        ],
+        [
+          292.8439574376019,
+          296.2465253488503,
+          306.1429898762663,
+          360.6693940371944,
+          329.4335893402489,
+          329.03876075292544,
+          337.36997012440605
+        ],
+        [
+          328.9550120691666,
+          314.7142344267229,
+          284.2356457100646,
+          260.3839862154091,
+          260.5954715408117,
+          286.79653534853594,
+          283.4918052358438
+        ]
+      ],
+      "mae": 317.3884737760881
+    },
+    {
+      "target": "avg_room_price_rub",
+      "model_id": "boost",
+      "params": {
+        "max_leaf_nodes": 7,
+        "l2_regularization": 0
+      },
+      "fold_mae_by_horizon": [
+        [
+          341.6801092385221,
+          386.98625380031586,
+          335.25893633581023,
+          376.9676400800718,
+          346.1111839849846,
+          365.95495439295,
+          353.818511497115
+        ],
+        [
+          349.7750027298631,
+          318.84953671788736,
+          320.37969011468596,
+          340.53903798439177,
+          356.3595593551135,
+          339.227142399586,
+          407.3107304108144
+        ],
+        [
+          317.0964265281303,
+          310.53863052077537,
+          265.58122974046086,
+          266.0650148642057,
+          303.8883072146156,
+          314.09296827848516,
+          312.854617397314
+        ]
+      ],
+      "mae": 334.73026112314756
+    },
+    {
+      "target": "avg_room_price_rub",
+      "model_id": "boost",
+      "params": {
+        "max_leaf_nodes": 7,
+        "l2_regularization": 1
+      },
+      "fold_mae_by_horizon": [
+        [
+          342.19822767692466,
+          373.14221047509534,
+          319.76557153877764,
+          370.49058504921237,
+          350.94514233963986,
+          351.59440643034,
+          369.6867457624867
+        ],
+        [
+          319.89201019040974,
+          322.48977908975587,
+          333.44454961671784,
+          346.27849457664803,
+          339.9718191737806,
+          335.5757615620792,
+          360.76279988401825
+        ],
+        [
+          325.0439786219017,
+          300.25224618845994,
+          273.3221245150956,
+          256.64452400115823,
+          294.0953093440667,
+          325.88651135364034,
+          311.23038028200426
+        ]
+      ],
+      "mae": 329.65300846058153
+    },
+    {
+      "target": "avg_room_price_rub",
+      "model_id": "boost",
+      "params": {
+        "max_leaf_nodes": 15,
+        "l2_regularization": 0
+      },
+      "fold_mae_by_horizon": [
+        [
+          360.2604848616949,
+          408.5289892891385,
+          344.0882114915734,
+          415.62770804981363,
+          389.95644961370624,
+          369.47239912944497,
+          367.7807924869817
+        ],
+        [
+          304.62286358769535,
+          345.83437507576986,
+          307.1466956840307,
+          321.562781687728,
+          304.69749136871536,
+          335.9191311741624,
+          338.33619199578607
+        ],
+        [
+          303.31992874308116,
+          331.4021204151502,
+          252.91547640716027,
+          285.1736788154889,
+          303.1242979809759,
+          311.38154724510025,
+          316.74851627585304
+        ]
+      ],
+      "mae": 334.18572054185955
+    },
+    {
+      "target": "avg_room_price_rub",
+      "model_id": "boost",
+      "params": {
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1
+      },
+      "fold_mae_by_horizon": [
+        [
+          349.79001948195946,
+          395.85431739552064,
+          338.4425631035942,
+          396.33966105376504,
+          380.85621033634175,
+          364.02775487723596,
+          354.0300419750585
+        ],
+        [
+          300.13950021625436,
+          340.52813073356344,
+          308.2695014350605,
+          312.41021942159654,
+          309.9351482154188,
+          316.07759751809317,
+          332.2630580084298
+        ],
+        [
+          312.838804668142,
+          310.1477359124229,
+          265.0261496630188,
+          289.25764130931503,
+          305.559119974574,
+          310.9073459237619,
+          320.2254210152138
+        ]
+      ],
+      "mae": 329.1869496303972
+    }
+  ],
+  "parameters": {
+    "occupancy_pct": {
+      "naive": {},
+      "ridge": {
+        "alpha": 10
+      },
+      "boost": {
+        "max_leaf_nodes": 7,
+        "l2_regularization": 0
+      }
+    },
+    "avg_room_price_rub": {
+      "naive": {},
+      "ridge": {
+        "alpha": 100
+      },
+      "boost": {
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1
+      }
+    }
+  },
+  "selected": {
+    "occupancy_pct": "ridge",
+    "avg_room_price_rub": "ridge",
+    "revpar_rub": "ridge × ridge"
+  },
+  "fixed_boost": {
+    "early_stopping": false,
+    "random_state": 42,
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "min_samples_leaf": 20
+  },
+  "features": [
+    "occupancy_pct_last",
+    "occupancy_pct_lag1",
+    "occupancy_pct_lag7",
+    "occupancy_pct_lag14",
+    "occupancy_pct_lag28",
+    "occupancy_pct_mean7",
+    "occupancy_pct_std7",
+    "occupancy_pct_mean14",
+    "occupancy_pct_std14",
+    "occupancy_pct_mean28",
+    "occupancy_pct_std28",
+    "avg_room_price_rub_last",
+    "avg_room_price_rub_lag1",
+    "avg_room_price_rub_lag7",
+    "avg_room_price_rub_lag14",
+    "avg_room_price_rub_lag28",
+    "avg_room_price_rub_mean7",
+    "avg_room_price_rub_std7",
+    "avg_room_price_rub_mean14",
+    "avg_room_price_rub_std14",
+    "avg_room_price_rub_mean28",
+    "avg_room_price_rub_std28",
+    "temperature_mean_last",
+    "temperature_mean_lag1",
+    "temperature_mean_lag7",
+    "temperature_mean_lag14",
+    "temperature_mean_lag28",
+    "temperature_mean_mean7",
+    "temperature_mean_std7",
+    "temperature_mean_mean14",
+    "temperature_mean_std14",
+    "temperature_mean_mean28",
+    "temperature_mean_std28",
+    "temperature_max_last",
+    "temperature_max_lag1",
+    "temperature_max_lag7",
+    "temperature_max_lag14",
+    "temperature_max_lag28",
+    "temperature_max_mean7",
+    "temperature_max_std7",
+    "temperature_max_mean14",
+    "temperature_max_std14",
+    "temperature_max_mean28",
+    "temperature_max_std28",
+    "temperature_min_last",
+    "temperature_min_lag1",
+    "temperature_min_lag7",
+    "temperature_min_lag14",
+    "temperature_min_lag28",
+    "temperature_min_mean7",
+    "temperature_min_std7",
+    "temperature_min_mean14",
+    "temperature_min_std14",
+    "temperature_min_mean28",
+    "temperature_min_std28",
+    "precipitation_sum_last",
+    "precipitation_sum_lag1",
+    "precipitation_sum_lag7",
+    "precipitation_sum_lag14",
+    "precipitation_sum_lag28",
+    "precipitation_sum_mean7",
+    "precipitation_sum_std7",
+    "precipitation_sum_mean14",
+    "precipitation_sum_std14",
+    "precipitation_sum_mean28",
+    "precipitation_sum_std28",
+    "wind_speed_max_last",
+    "wind_speed_max_lag1",
+    "wind_speed_max_lag7",
+    "wind_speed_max_lag14",
+    "wind_speed_max_lag28",
+    "wind_speed_max_mean7",
+    "wind_speed_max_std7",
+    "wind_speed_max_mean14",
+    "wind_speed_max_std14",
+    "wind_speed_max_mean28",
+    "wind_speed_max_std28",
+    "key_rate_pct",
+    "key_rate_pct_known",
+    "key_rate_pct_missing",
+    "usd_rub",
+    "usd_rub_known",
+    "usd_rub_missing",
+    "inflation_yoy_pct",
+    "inflation_yoy_pct_known",
+    "inflation_yoy_pct_missing",
+    "log_adr_last",
+    "log1p_precipitation_last",
+    "is_weekend",
+    "is_holiday",
+    "is_day_off",
+    "is_workday",
+    "is_short_day",
+    "target_day_of_week",
+    "target_month",
+    "target_day_of_week_sin",
+    "target_day_of_week_cos",
+    "target_month_sin",
+    "target_month_cos"
+  ],
+  "holdout": {
+    "fit_start": "2024-01-02",
+    "fit_end": "2026-07-31",
+    "calibration_start": "2026-08-01",
+    "calibration_end": "2026-08-31",
+    "evaluation_start": "2026-09-01",
+    "evaluation_end": "2026-11-30"
+  },
+  "working": {
+    "fit_start": "2024-01-02",
+    "fit_end": "2026-10-31",
+    "calibration_start": "2026-11-01",
+    "calibration_end": "2026-11-30",
+    "evaluation_start": "2026-12-01",
+    "evaluation_end": "2026-12-07"
+  },
+  "origin_date": "2026-11-30",
+  "split": {
+    "validation_start": "2026-09-01",
+    "train_target_cutoff": "2026-08-31",
+    "validation_months": 3,
+    "rule": "train.target_date <= cutoff; validation.origin_date >= cutoff; cutoff = validation_start - 1 day",
+    "evaluation": "Daily rolling origins; fixed training set, observed history through each origin",
+    "missing_value_policy": "Preserved; fit imputation/scaling on train only before modeling",
+    "partitions": {
+      "train": {
+        "rows": 6790,
+        "origins": 973,
+        "origin_start": "2024-01-01",
+        "origin_end": "2026-08-30",
+        "target_start": "2024-01-02",
+        "target_end": "2026-08-31",
+        "rows_with_missing_values": 420,
+        "horizon_rows": {
+          "1": 973,
+          "2": 972,
+          "3": 971,
+          "4": 970,
+          "5": 969,
+          "6": 968,
+          "7": 967
+        }
+      },
+      "validation": {
+        "rows": 616,
+        "origins": 91,
+        "origin_start": "2026-08-31",
+        "origin_end": "2026-11-29",
+        "target_start": "2026-09-01",
+        "target_end": "2026-11-30",
+        "rows_with_missing_values": 0,
+        "horizon_rows": {
+          "1": 91,
+          "2": 90,
+          "3": 89,
+          "4": 88,
+          "5": 87,
+          "6": 86,
+          "7": 85
+        }
+      },
+      "excluded": {
+        "rows": 21,
+        "origins": 6,
+        "origin_start": "2026-08-25",
+        "origin_end": "2026-08-30",
+        "target_start": "2026-09-01",
+        "target_end": "2026-09-06",
+        "rows_with_missing_values": 0,
+        "horizon_rows": {
+          "1": 0,
+          "2": 1,
+          "3": 2,
+          "4": 3,
+          "5": 4,
+          "6": 5,
+          "7": 6
+        }
+      }
+    }
+  },
+  "interval": {
+    "level": 0.9,
+    "rank": "ceil((n+1)*level)",
+    "minimum_n": 20,
+    "method": "absolute error per target/model/horizon, RevPAR calibrated on product"
+  },
+  "files": {
+    "backtest.csv": "e60938af8af528901859fd6bf34d385d3f96c01f7f835f51526ac1fad399c8d9",
+    "eda_summary.json": "413727d1c1af02de48f46439f8360ab3f3a95eb6c7d803d4491d6e95680c51a6",
+    "facts.csv": "06db0184d4b3974cdc0f2c38656341a5643da096b434e9bf32cf43e01871ec42",
+    "forecast.csv": "8c1ff594b69ce03b1643e31869f0cfface75b9ba637cbd91267fa98beb2b062b",
+    "holdout/avg_room_price_rub_boost.joblib": "a8e7c120379b9520e64e2a74d99307c52bec94bc43d684ce6c91836894fdca46",
+    "holdout/avg_room_price_rub_ridge.joblib": "31f1c07328b35f2a056d0ab96b06d2592b2a63fa0ed28e4a7e5e374ee2cabab9",
+    "holdout/calibration.csv": "b2e8b27a884760d5744aead92a2ef571126806002f5e6a18eb1645695f0ee596",
+    "holdout/occupancy_pct_boost.joblib": "6ed18120b114e7eaceeb337a897dfa30c68858f8b95283b9ef6b076a79f02890",
+    "holdout/occupancy_pct_ridge.joblib": "df8b31d5908b96260ff94fcef3d84b8604d60eaac9351cb7cfba30e848961ba8",
+    "metrics.csv": "15db97e3ad41b28bd6a25c45a8827d7a78c0e3268feccf041e7d326c38789cd7",
+    "working/avg_room_price_rub_ridge.joblib": "139f67b139ca5524cdbc4a3b57af92e17605f9848c29eb120e41214efe7ab7dc",
+    "working/calibration.csv": "0b9f4f15ffbb7a44bf5f289ae32725af5bada1353a640ab762cea0db8d20dd84",
+    "working/occupancy_pct_ridge.joblib": "9fee1cc4e48a2973c2eba49d804d83d1ede22cf7da2eebf14c97dd92bd61a97c"
+  },
+  "published_at": "2026-12-13T18:55:37+03:00"
+}

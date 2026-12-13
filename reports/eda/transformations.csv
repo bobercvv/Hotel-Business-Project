@@ -1,0 +1,4 @@
+column,skew_before,skew_after,reduced_absolute_skew
+avg_room_price_rub,0.3866964992402661,0.16952912964444689,True
+events_count,3.1048922424379595,-0.2998321481634639,True
+precipitation_sum,3.699518023045985,1.232080465645077,True

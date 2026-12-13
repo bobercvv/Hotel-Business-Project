@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "period": [
+    "2024-01-01",
+    "2026-11-30"
+  ],
+  "period_mode": "auto",
+  "daily_rows": 1065,
+  "forecast_rows": 7427,
+  "train_rows": 6790,
+  "validation_rows": 616,
+  "boundary_excluded_rows": 21,
+  "temporal_leakage_checks": "passed",
+  "notebook_code_cells": 10,
+  "reproducible_csv_sha256": {
+    "daily_analysis.csv": "f131054e64570e1f5968f5a46c9af662fb0b32088562e964b74502cc67322ec3",
+    "feature_dictionary.csv": "ed51f43601b621254f7149e85be9484f6794ce15096baac56ba0360e74a477cd",
+    "forecast_features.csv": "a4d85ce793ff936cce5a82f3938edf2facaa5a6966a906962636f05566fe3261",
+    "train.csv": "15ab46b2c20f43b2f6d3d32a34b24b69d4965008240d3ce29c974b8d02a61c96",
+    "validation.csv": "96621b8dafb36027f721ed0e1c4dce2dad056cff1c67fbb3bbc23df3f1246153"
+  },
+  "raw_input_hashes_unchanged": true,
+  "critical_quality_errors": [],
+  "unit_tests_passed": 47
+}
