@@ -183,5 +183,63 @@ class TimepadCheckpointTests(unittest.TestCase):
         self.assertEqual([call.args[2] for call in self.fetch.call_args_list], [0])
 
 
+class CurrentMonthTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(dir=ROOT/'tests')
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.days = self.root/'data/raw/daily/timepad'
+        self.days.mkdir(parents=True)
+        settings = SimpleNamespace(start_date=date(2024,1,1), end_date=date(2026,11,30))
+        for target in [patch.object(tp,'PROJECT_ROOT',self.root),patch.object(tp,'SETTINGS',settings),
+                       patch.object(tp,'log_run'),patch('synthetic_model.load_config',
+                       return_value={'gift_certificate_pattern':'gift','max_event_duration_days':7}),
+                       patch('daily_sources.time.sleep'),patch.dict('os.environ',{'TIMEPAD_TOKEN':'test'})]:
+            target.start()
+            self.addCleanup(target.stop)
+        clock = patch.object(tp,'_moscow_today')
+        self.clock = clock.start()
+        self.addCleanup(clock.stop)
+        self.clock.return_value = date(2026,12,4)
+
+    @staticmethod
+    def page(day,offset,token):
+        row = dict(id=day.day,name='Встреча',location={'city':'Москва'},
+                   starts_at=f'{day}T15:00:00+03:00',ends_at=f'{day}T17:00:00+03:00')
+        return [row],1
+
+    def test_only_completed_days_and_missing_cache(self):
+        with patch('daily_sources.timepad_page',side_effect=self.page) as fetch:
+            answer = tp.collect_timepad('2026-12')
+            self.assertEqual((answer['through'],answer['days_downloaded'],answer['used_rows']),
+                             ('2026-12-03',3,3))
+            self.assertFalse((self.days/'2026-12-04.json').exists())
+            self.assertEqual(tp.collect_timepad('2026-12')['status'],'cached')
+            self.assertEqual(fetch.call_count,3)
+            (self.days/'2026-12-02.json').unlink()
+            self.assertEqual(tp.collect_timepad('2026-12')['days_downloaded'],1)
+            self.assertEqual(fetch.call_args.args[0],date(2026,12,2))
+
+    def test_first_day_and_future_month(self):
+        self.clock.return_value = date(2026,12,1)
+        with patch('daily_sources.timepad_page') as fetch:
+            answer = tp.collect_timepad('2026-12')
+            self.assertEqual(answer['days_checked'],0)
+            self.assertIsNone(answer['through'])
+            for value in ('2027-01','2026-13','2023-12'):
+                self.assertEqual(tp.collect_timepad(value)['status'],'error')
+            fetch.assert_not_called()
+
+    def test_failed_force_keeps_valid_day(self):
+        with patch('daily_sources.timepad_page',side_effect=self.page):
+            tp.collect_timepad('2026-12')
+        path = self.days/'2026-12-01.json'
+        before = path.read_bytes()
+        with patch('daily_sources.timepad_page',return_value=([],0)):
+            answer = tp.collect_timepad('2026-12',force=True)
+        self.assertEqual((answer['status'],answer['failed_day']),('partial','2026-12-01'))
+        self.assertEqual(before,path.read_bytes())
+
+
 if __name__ == '__main__':
     unittest.main()

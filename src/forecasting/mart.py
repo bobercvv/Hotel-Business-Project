@@ -63,7 +63,12 @@ def provenance(root, mode, daily, report):
                 'plotly','beautifulsoup4','tzdata']
     code = [root/'src'/p for p in ('run_analytics.py','eda_pipeline.py','synthetic_inputs.py','common.py')]
     code.extend(sorted((root/'src/forecasting').glob('*.py')))
+    if 'daily_update' in report:
+        code.extend(root/'src'/p for p in ('daily_history.py', 'daily_sources.py', 'synthetic_model.py',
+                                          'collect_timepad.py', 'collect_cbr.py', 'collect_open_meteo.py',
+                                          'timepad_windows.ps1', 'collect_consultant.py'))
     return dict(mode=mode, start=str(daily.date.min().date()), end=str(daily.date.max().date()),
+                **({'daily_update':report['daily_update']} if 'daily_update' in report else {}),
                 synthetic=True, python=platform.python_version(),
                 packages={p:version(p) for p in packages},
                 code_sha256={p.relative_to(root).as_posix():fingerprint(p) for p in code},
@@ -103,6 +108,10 @@ def validate(folder, manifest):
         start, end = [pd.Timestamp(manifest[stage][s]) for s in ('evaluation_start','evaluation_end')]
         working = stage == 'working'
         if working:
+            if 'src/forecasting/explanations.py' in manifest.get('code_sha256', {}):
+                from .explanations import validate_explanations
+                require('explanations.json' in files, 'нет объяснений')
+                validate_explanations(read_json(folder/'explanations.json'), manifest, table, d)
             require(table.run_id.eq(manifest['run_id']).all() and start == d.date.max()+pd.Timedelta(days=1)
                     and end == start+pd.Timedelta(days=6) and table.origin_date.eq(d.date.max()).all(), 'будущие даты')
         else:
@@ -138,8 +147,23 @@ def validate(folder, manifest):
                                           check_dtype=False, atol=1e-8, rtol=1e-9)
 
 
+def evaluation_split(features):
+    """Include three complete months plus any elapsed days of the next month."""
+    from .models import last_complete
+    end = features.target_date.max()
+    if end.is_month_end:
+        return temporal_split(features)
+    return temporal_split(features, validation_start=(last_complete(features)-2).start_time)
+
+
 def build(root, mode):
-    daily, report = prepare(root, write_reports=False)
+    from daily_history import HISTORY, prepare_daily
+    if mode == 'daily' or (root/HISTORY).exists():
+        daily, report = prepare_daily(root, update=mode=='daily')
+        if mode == 'daily':
+            mode = 'refresh'
+    else:
+        daily, report = prepare(root, write_reports=False)
     if mode == 'refresh':
         calendar, hashes = calendar_for_week(root, daily.date.max())
         report['input_sha256'].update(hashes)
@@ -161,7 +185,7 @@ def build(root, mode):
         if mode == 'refresh':
             from .evaluation import run
             features, dictionary = forecast_features(daily)
-            split = temporal_split(features)
+            split = evaluation_split(features)
             manifest.update(run(folder, run_id, daily, features, dictionary, split, future_features(daily, calendar)))
         manifest['files'] = {p.relative_to(folder).as_posix(): fingerprint(p)
                              for p in sorted(folder.rglob('*')) if p.is_file()}
@@ -174,6 +198,24 @@ def build(root, mode):
 
 
 def publish(root, mode):
+    """Prevent competing CLI runs from replacing a newer daily publication."""
+    lock = root/'state/analytics.lock'
+    lock.parent.mkdir(parents=True,exist_ok=True)
+    with lock.open('a+b') as handle:
+        handle.seek(0)
+        try:
+            if platform.system() == 'Windows':
+                import msvcrt
+                msvcrt.locking(handle.fileno(),msvcrt.LK_NBLCK,1)
+            else:
+                import fcntl
+                fcntl.flock(handle,fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise RuntimeError('Обновление витрины уже выполняется') from exc
+        return _publish(root,mode)
+
+
+def _publish(root, mode):
     pointer = root/'data/mart/current.json'
     pointer.parent.mkdir(parents=True, exist_ok=True)
     temp = pointer.with_suffix('.'+uuid4().hex+'.tmp')

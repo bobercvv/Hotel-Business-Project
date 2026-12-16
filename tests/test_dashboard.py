@@ -1,6 +1,7 @@
 """Exercise the actual Streamlit script with isolated publication pointers."""
 from pathlib import Path
 import json
+import hashlib
 import shutil
 import tempfile
 import unittest
@@ -57,6 +58,10 @@ class DashboardTests(unittest.TestCase):
                 for name in ('facts.csv','eda_summary.json','forecast.csv','metrics.csv','backtest.csv'):
                     if mode=='refresh' or name in ('facts.csv','eda_summary.json'):
                         shutil.copyfile(self.source/name,folder/name)
+                if mode == 'refresh':
+                    csv = folder/'forecast.csv'
+                    csv.write_text(csv.read_text('utf8').replace(self.run_id, rid), encoding='utf8')
+                    meta['files']['forecast.csv'] = hashlib.sha256(csv.read_bytes()).hexdigest()
                 (folder/'manifest.json').write_text(json.dumps(dict(meta,run_id=rid,mode=mode)))
                 pointer['run_id'] = rid
                 (m/'current.json').write_text(json.dumps(pointer))
@@ -72,4 +77,9 @@ class DashboardTests(unittest.TestCase):
             app.run()
             self.assertIn('incomplete',app.error[0].value)
             self.assertEqual(len(app.dataframe[0].value),7)
+            (folder/'metrics.csv').write_text('broken',encoding='utf8')
+            app.run()
+            self.assertFalse(app.exception)
+            self.assertIn('metrics.csv',app.error[-1].value)
+            self.assertFalse(app.dataframe)
 

@@ -1,0 +1,6 @@
+{
+  "minimum_gain_pct": 1.0,
+  "low_percentile": 20,
+  "minimum_comparable_days": 10,
+  "wide_revpar_pct": 15
+}

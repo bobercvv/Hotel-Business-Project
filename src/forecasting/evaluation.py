@@ -1,5 +1,8 @@
 """Separate calibration for every series, including the selected RevPAR pair."""
 import math
+import json
+
+from .explanations import explain
 
 import joblib
 import numpy as np
@@ -63,7 +66,7 @@ def metrics(backtest):
     return result
 
 
-def evaluate_stage(frame, evaluation, history, config, folder, working=False):
+def evaluate_stage(frame, evaluation, history, config, folder, working=False, explanations=None):
     month = last_complete(frame)
     proper, cal = month_split(frame, month)
     if cal.target_date.max() > evaluation.origin_date.min():
@@ -80,6 +83,8 @@ def evaluate_stage(frame, evaluation, history, config, folder, working=False):
                 joblib.dump(models, folder/f'{t}_{name}.joblib', compress=3)
             c = predict(models, cal, cols, t, history)
             y = predict(models, evaluation, cols, t, history)
+            if working and explanations is not None:
+                explanations.extend(explain(evaluation, cols, models, t, name, history))
             table, stats = intervals(cal, evaluation, t, name, c, y)
             tables.append(table)
             calibration.extend(stats)
@@ -104,7 +109,10 @@ def run(folder, run_id, daily, features, dictionary, split, future):
     bt['stage'] = 'holdout'
     bt.to_csv(folder/'backtest.csv', index=False)
     metrics(bt).to_csv(folder/'metrics.csv', index=False)
-    fc, config['working'] = evaluate_stage(features, future, history, config, folder/'working', working=True)
+    detail = dict(run_id=run_id, records=[])
+    fc, config['working'] = evaluate_stage(features, future, history, config, folder/'working',
+                                           working=True, explanations=detail['records'])
+    (folder/'explanations.json').write_text(json.dumps(detail, allow_nan=False), encoding='utf-8')
     fc['run_id'] = run_id
     fc.to_csv(folder/'forecast.csv', index=False)
     config.update(origin_date=str(daily.date.max().date()), split=split['summary'],

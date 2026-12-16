@@ -1,0 +1,50 @@
+target,model_id,horizon,n,radius
+occupancy_pct,naive,1,31,6.1289456589745726
+occupancy_pct,naive,2,30,6.1289456589745726
+occupancy_pct,naive,3,29,6.1289456589745726
+occupancy_pct,naive,4,28,7.3007733996939805
+occupancy_pct,naive,5,27,7.3007733996939805
+occupancy_pct,naive,6,26,7.3007733996939805
+occupancy_pct,naive,7,25,7.3007733996939805
+occupancy_pct,ridge,1,31,5.513508763604349
+occupancy_pct,ridge,2,30,5.2267364177590565
+occupancy_pct,ridge,3,29,5.7165994052865585
+occupancy_pct,ridge,4,28,5.824916193415831
+occupancy_pct,ridge,5,27,5.815018411148827
+occupancy_pct,ridge,6,26,6.78249393494437
+occupancy_pct,ridge,7,25,6.727973987472041
+occupancy_pct,boost,1,31,5.040544294216971
+occupancy_pct,boost,2,30,4.6114915468113935
+occupancy_pct,boost,3,29,5.768287491988076
+occupancy_pct,boost,4,28,5.787866101510048
+occupancy_pct,boost,5,27,4.897274035686664
+occupancy_pct,boost,6,26,4.4628137620300805
+occupancy_pct,boost,7,25,5.060281342829029
+avg_room_price_rub,naive,1,31,973.5166485622503
+avg_room_price_rub,naive,2,30,973.5166485622503
+avg_room_price_rub,naive,3,29,973.5166485622503
+avg_room_price_rub,naive,4,28,994.8427635916596
+avg_room_price_rub,naive,5,27,973.5166485622503
+avg_room_price_rub,naive,6,26,973.5166485622503
+avg_room_price_rub,naive,7,25,973.5166485622503
+avg_room_price_rub,ridge,1,31,576.6738731503192
+avg_room_price_rub,ridge,2,30,710.9586680978045
+avg_room_price_rub,ridge,3,29,739.7330750590481
+avg_room_price_rub,ridge,4,28,815.203334202024
+avg_room_price_rub,ridge,5,27,797.1220832025137
+avg_room_price_rub,ridge,6,26,826.3685913515637
+avg_room_price_rub,ridge,7,25,855.6308251870632
+avg_room_price_rub,boost,1,31,802.1733467848117
+avg_room_price_rub,boost,2,30,1016.4364210803888
+avg_room_price_rub,boost,3,29,1212.1600152306892
+avg_room_price_rub,boost,4,28,1357.2719995625375
+avg_room_price_rub,boost,5,27,1259.5879575643557
+avg_room_price_rub,boost,6,26,1364.9776483672067
+avg_room_price_rub,boost,7,25,1277.6306784836943
+revpar_rub,ridge × ridge,1,31,438.25478606178785
+revpar_rub,ridge × ridge,2,30,544.6558437647491
+revpar_rub,ridge × ridge,3,29,519.8453591616108
+revpar_rub,ridge × ridge,4,28,589.5095178929023
+revpar_rub,ridge × ridge,5,27,641.1976399922387
+revpar_rub,ridge × ridge,6,26,640.3712404818089
+revpar_rub,ridge × ridge,7,25,564.6161504520533

@@ -1,4 +1,7 @@
-"""Read-only Moscow hotel dashboard. No project imports, fitting or ingestion."""
+"""Read-only Moscow hotel dashboard. No fitting or ingestion."""
+import sys
+import hashlib
+from io import BytesIO
 from datetime import datetime, timedelta
 import json
 from pathlib import Path
@@ -8,7 +11,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-MART = Path(__file__).resolve().parents[1]/'data/mart'
+ROOT = Path(__file__).resolve().parents[1]
+MART = ROOT/'data/mart'
 TZ = ZoneInfo('Europe/Moscow')
 OCC, ADR, REV = 'occupancy_pct', 'avg_room_price_rub', 'revpar_rub'
 TITLES = {OCC:'Загрузка', ADR:'Цена проданного номера · ADR', REV:'Доход на доступный номер · RevPAR'}
@@ -30,16 +34,33 @@ def read(path):
 
 
 @st.cache_data(max_entries=3, show_spinner=False)
-def snapshot(run_id):
-    folder = MART/'snapshots'/run_id
-    info = read(folder/'manifest.json')
-    facts = pd.read_csv(folder/'facts.csv', parse_dates=['date'])
+def snapshot(folder, run_id, info, version):
+    def checked(filename):
+        payload = (folder/filename).read_bytes()
+        if hashlib.sha256(payload).hexdigest() != info['files'][filename]:
+            raise ValueError(f'Нарушена целостность файла {filename}')
+        return payload
+
+    facts = pd.read_csv(BytesIO(checked('facts.csv')), parse_dates=['date'])
     tables = {}
     if info['mode'] == 'refresh':
         for name in ('forecast','backtest','metrics'):
-            tables[name] = pd.read_csv(folder/(name+'.csv'),
+            tables[name] = pd.read_csv(BytesIO(checked(name+'.csv')),
                                        parse_dates=[] if name=='metrics' else ['origin_date','target_date'])
-    return info, facts, read(folder/'eda_summary.json'), tables
+        if not tables['forecast'].run_id.eq(run_id).all():
+            raise ValueError('Прогноз относится к другой версии витрины')
+    return info, facts, json.loads(checked('eda_summary.json')), tables
+
+
+def load_snapshot(folder, run_id):
+    info = read(folder/'manifest.json')
+    if info['run_id'] != run_id or info['mode'] not in ('mart','refresh'):
+        raise ValueError('Версия витрины не совпадает с указателем')
+    names = ['facts.csv','eda_summary.json']
+    if info['mode'] == 'refresh':
+        names.extend(['forecast.csv','metrics.csv','backtest.csv'])
+    version = [(folder/name).stat().st_mtime_ns for name in names]
+    return snapshot(folder, run_id, info, version)
 
 
 def date(value):
@@ -149,47 +170,139 @@ def demand(d, t, eda):
                      f'флагов MAD за 28 дней — {flags["flagged"]} из {flags["n"]}.')
 
 
-def quality(t, tables, info):
+def score_table(frame, unit):
+    labels = {'model_id':'Модель', 'category':'Тип дня', 'month':'Месяц', 'dates':'Дат',
+              'n':'Прогнозов', 'horizons':'Горизонтов', 'mae':'MAE', 'rmse':'RMSE',
+              'bias':'Bias', 'coverage':'Покрытие, %', 'mean_width':'Ширина',
+              'improvement_pct':'Снижение MAE, %'}
+    frame = frame.copy()
+    if 'model_id' in frame:
+        frame['model_id'] = frame.model_id.map(model)
+    frame['coverage'] *= 100
+    cols = [k for k in labels if k in frame]
+    st.dataframe(frame[cols].rename(columns=labels).round(2), hide_index=True, width='stretch',
+                 column_config={k:st.column_config.NumberColumn(help=f'В {unit}') for k in ('MAE','RMSE','Bias','Ширина')})
+
+
+def observations(rows, unit):
+    data = pd.DataFrame({'Дата':rows.target_date.dt.strftime('%d.%m.%Y'),
+                         'Горизонт, дн.':rows.horizon, 'Прогноз':rows.prediction, 'Факт':rows.actual,
+                         'Ошибка':rows.error, '|Ошибка|':rows.absolute, 'Нижняя':rows.lower,
+                         'Верхняя':rows.upper, 'В интервале':rows.covered.map({True:'Да', False:'Нет'})})
+    st.caption(f'Значения и границы в {unit} · ошибка = прогноз − факт. Границы включены.')
+    st.dataframe(data.round(2), hide_index=True, width='stretch')
+
+
+def quality(t, tables, info, facts):
     if not tables:
         st.info('Прогноз ещё не рассчитан.')
         return
+    from src.decision_support import backtest_analysis as bt
     hold = info['holdout']
-    unit = 'п. п.' if t==OCC else '₽'
-    st.subheader(f'Проверка с {date(hold["evaluation_start"])} по {date(hold["evaluation_end"])}')
+    unit = 'п. п.' if t == OCC else '₽'
+    value_unit = '%' if t == OCC else '₽'
+    st.subheader('Ретроспективная проверка')
     st.caption(f'Обучение по {date(hold["fit_end"])} · калибровка с {date(hold["calibration_start"])} '
                f'по {date(hold["calibration_end"])} · каждый день новый прогноз при фиксированной модели.')
+    try:
+        rows = bt.prepare(tables['backtest'], facts, t)
+    except (ValueError, KeyError) as exc:
+        st.error(f'Проверка недоступна. {exc}')
+        return
     winner = info['selected'][t]
-    m = tables['metrics'].query('target == @t')
-    a,b = st.columns(2)
-    h = a.selectbox('Горизонт для сравнения', range(8), format_func=lambda i:f'{i} дн.' if i else 'Среднее по 7 горизонтам')
-    names = [winner] + sorted(set(m.model_id)-{winner})
-    name = b.selectbox('Модель для разбора', names, format_func=model, key='detail_'+t)
-    st.write(f'Выбор до финальной проверки · **{model(winner)}**')
-    st.caption(f'Сравнение учитывает показатель и горизонт. Ошибки и ширина в {unit} '
-               'Итог даёт равный вес каждому горизонту, n — общее число прогнозов.')
-    summary = m[m.horizon.eq(h)].copy()
-    summary['model_id'] = summary.model_id.map(model)
-    summary['coverage'] *= 100
-    columns = {'model_id':'Модель','n':'n','mae':'MAE','rmse':'RMSE','coverage':'Покрытие, %',
-               'mean_width':'Ширина','improvement_pct':'Снижение MAE, %'}
-    if t == REV:
-        del columns['improvement_pct']
-        st.caption('RevPAR оценивается только для выбранной пары. Интервал калибруется отдельно.')
-    st.dataframe(summary[list(columns)].rename(columns=columns).round(2), hide_index=True, width='stretch')
-    st.caption('Цель покрытия — 90 %. Снижение MAE считается от сезонного прогноза. Отрицательная величина означает рост ошибки.')
-    detail = m[m.model_id.eq(name) & m.horizon.gt(0)]
-    st.subheader('Как растёт ошибка с горизонтом?')
-    st.caption('Модель и показатель · все горизонты, от 1 до 7 дней.')
-    fig = go.Figure()
-    for c,color in [('mae',TEAL),('rmse',INK)]:
-        fig.add_bar(x=detail.horizon, y=detail[c], name=c.upper(), marker_color=color)
-    fig.update_xaxes(dtick=1)
-    chart(fig, unit, 260)
-    example = h or 1
-    st.subheader(f'Прогноз и факт · {example} дн.')
-    st.caption('Модель, показатель и горизонт · при выборе среднего показан первый день.')
-    bt = tables['backtest'].query('target == @t and model_id == @name and horizon == @example')
-    timeline(bt.rename(columns={'target_date':'date','actual':t}), bt, t)
+    names = [winner] + sorted(set(rows.model_id)-{winner})
+    start, end = rows.target_date.min().date(), rows.target_date.max().date()
+    a, b, c = st.columns([1.2, 1, 1])
+    dates = a.date_input('Период по прогнозируемым датам', (start,end), min_value=start, max_value=end,
+                         format='DD.MM.YYYY', key='holdout_'+info['run_id'])
+    h = b.selectbox('Горизонт для сравнения', range(8),
+                    format_func=lambda i:f'{i} дн.' if i else 'Среднее по горизонтам')
+    name = c.selectbox('Модель для разбора', names, format_func=model, key='detail_'+t)
+    if len(dates) != 2:
+        st.info('Выберите обе границы периода.')
+        return
+    selected = rows[rows.model_id.eq(name)]
+    window = bt.period(rows, *dates)
+    sample = window[window.horizon.eq(h)] if h else window
+    detail = sample[sample.model_id.eq(name)]
+    st.caption(f'По исходной валидации выбрана модель {model(winner)}. Фильтры не меняют обученную модель. '
+               f'Ошибки и ширина интервалов в {unit} Среднее даёт равный вес каждому доступному горизонту.')
+    if detail.empty:
+        st.warning('Для выбранного горизонта за этот период нет прогнозов. Расширьте период или смените горизонт.')
+    else:
+        summary = bt.compare(sample)
+        s = summary[summary.model_id.eq(name)].iloc[0]
+        if not h and s.horizons < 7:
+            st.warning(f'В среднем учтено {int(s.horizons)} из 7 горизонтов. Для остальных пока нет прогнозов.')
+        if s.dates < bt.MIN_DATES:
+            st.warning(f'Меньше {bt.MIN_DATES} уникальных дат. Оценки могут сильно меняться из-за отдельных дней.')
+        score_table(summary, unit)
+        st.caption('Bias — средняя ошибка со знаком. Положительное значение означает завышение прогноза. '
+                   + ('RevPAR оценивается только для выбранной пары моделей.' if t == REV else
+                      'Снижение MAE рассчитано относительно сезонного метода. При нулевой базовой ошибке процент не определён.'))
+        bias = round(s.bias, 2)
+        direction = ('завышает прогноз' if bias > 0 else 'занижает прогноз') + f' на {abs(bias):.2f} {unit}'
+        if not bias:
+            direction = 'даёт среднюю ошибку со знаком около нуля'
+        text = f'**{model(name)}** в среднем {direction}'.rstrip('.') + '. '
+        if name != 'naive' and pd.notna(s.get('improvement_pct')):
+            gain = round(s.improvement_pct, 2)
+            text += (f'MAE {"ниже" if gain > 0 else "выше"} сезонной на {abs(gain):.2f} %. '
+                     if gain else 'MAE совпадает с сезонной с точностью до 0,01 %. ')
+        coverage = round(100*s.coverage, 2)
+        text += f'Покрытие {coverage:.2f} % ' + ('ниже цели 90 %.' if coverage < 90 else 'достигает цели 90 %.')
+        worst = detail.loc[detail.absolute.idxmax()]
+        st.info(text + f' Наибольшая абсолютная ошибка — {worst.absolute:.2f} {unit} '
+                f'на {date(worst.target_date)} при горизонте {int(worst.horizon)} дн.')
+        st.subheader('Ошибки по месяцам и типам дней')
+        st.caption('Учитываются выбранные модель, период и горизонт. Неполные месяцы включают только доступные даты.')
+        score_table(bt.monthly_scores(detail), unit)
+        calendar = bt.calendar_scores(detail)
+        score_table(calendar, unit)
+        st.caption('Праздничные и сокращённые дни могут входить и в другие строки. '
+                   'Пустые метрики означают отсутствие наблюдений.')
+        small = calendar.loc[calendar.dates.lt(bt.MIN_DATES), 'category']
+        if not small.empty:
+            st.warning(f'Менее {bt.MIN_DATES} дат в группах «' + '», «'.join(small)
+                       + '». Для устойчивых выводов данных мало.')
+        example = h or 1
+        series = detail[detail.horizon.eq(example)]
+        st.subheader(f'Прогноз и факт · {example} дн.')
+        if not h:
+            st.caption('Для графика и таблицы показан первый горизонт.')
+        if not series.empty:
+            timeline(series.rename(columns={'target_date':'date','actual':t}), series, t)
+            with st.expander('Ошибки по датам'):
+                observations(series, value_unit)
+
+    scores = bt.by_horizon(window[window.model_id.eq(name)])
+    if not scores.empty:
+        st.subheader('Как меняется ошибка с горизонтом?')
+        st.caption('Все доступные горизонты выбранной модели за указанный период.')
+        fig = go.Figure()
+        for key,color in [('mae',TEAL),('rmse',INK)]:
+            fig.add_bar(x=scores.index, y=scores[key], name=key.upper(), marker_color=color)
+        fig.update_xaxes(dtick=1)
+        chart(fig, unit, 260)
+        if len(scores) > 1:
+            st.write(f'MAE на горизонте {scores.index[0]} дн. — {scores.mae.iloc[0]:.2f} {unit}, '
+                     f'на горизонте {scores.index[-1]} дн. — {scores.mae.iloc[-1]:.2f} {unit.rstrip(".")}.')
+
+    st.subheader('Прогноз на выбранную историческую дату')
+    st.caption('Отдельный разбор выпуска за весь контрольный период. Учитываются показатель и модель. '
+               'Период и горизонт выше не ограничивают эту таблицу.')
+    origins = sorted(selected.origin_date.unique())
+    full = selected.groupby('origin_date').size()
+    default = full[full.eq(7)].index.max() if full.eq(7).any() else origins[-1]
+    labels = [date(d) for d in origins]
+    label = st.selectbox('Дата последнего известного факта', labels, index=labels.index(date(default)),
+                         key='issue_'+info['run_id'])
+    issue = bt.issuance(selected, origins[labels.index(label)])
+    st.write(f'**{model(name)}** · с {date(issue.target_date.min())} по {date(issue.target_date.max())} · '
+             f'в интервале {issue.covered.sum()} из {len(issue)} · MAE {issue.absolute.mean():.2f} {unit}')
+    if len(issue) < 7:
+        st.info(f'Для этого выпуска можно проверить {len(issue)} из 7 дней. Остальные даты за пределами проверки.')
+    observations(issue, value_unit)
 
 
 @st.fragment(run_every=60)
@@ -202,7 +315,11 @@ def page():
         st.error(f'Обновление {stamp(state["updated_at"])} МСК не удалось. {state["error"]}')
     if not state['run_id']:
         return
-    info, facts, eda, tables = snapshot(state['run_id'])
+    try:
+        info, facts, eda, tables = load_snapshot(MART/'snapshots'/state['run_id'], state['run_id'])
+    except (OSError, KeyError, ValueError, TypeError) as error:
+        st.error(f'Не удалось проверить витрину. Расчёты и рекомендации отключены. {error}')
+        return
     end = pd.Timestamp(info['end']).date()
     age = (datetime.now(TZ).date()-end).days
     origin = date(info['origin_date']) if tables else 'нет прогноза'
@@ -214,12 +331,36 @@ def page():
                'проверка витрины каждую минуту')
     if tables and age > 7:
         st.warning('Все семь прогнозных дат уже прошли. Расчёт привязан к последнему факту, а не к сегодняшней дате.')
-    views = ['Обзор','Аналитика спроса','Качество прогноза']
+    elif 'daily_update' in info:
+        if age > 1:
+            st.warning(f'До вчерашнего дня не хватает {age-1} дн. При следующем обновлении система догрузит пропуски.')
+        elif tables:
+            work = info['working']
+            st.caption(f'Суточное обновление · история по вчера включительно · '
+                       f'прогноз с {date(work["evaluation_start"])} по {date(work["evaluation_end"])}')
+    views = ['Обзор','Аналитика спроса','Качество прогноза','Ценовые сценарии']
     view = st.segmented_control('Раздел', views, default=views[0], label_visibility='collapsed') or views[0]
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    today = datetime.now(TZ).date()
+    if view == views[3]:
+        from dashboard.price_view import price_view
+        from dashboard.manager_view import report
+        try:
+            config = read(ROOT/'config/synthetic_hotel.json')
+            etas = [config['eta'], *config['eta_scenarios']]
+            if not all(0 < e <= 20 for e in etas):
+                raise ValueError('Некорректная чувствительность')
+        except (OSError, KeyError, ValueError, TypeError):
+            st.error('Проверьте параметры чувствительности в config/synthetic_hotel.json.')
+            return
+        data = report(facts, tables, info, today, state['status'], config) if tables else None
+        price_view(tables, info, config, today, data)
+        return
     cols = st.columns([1.25,1,1]) if view!=views[2] else [st]
     t = cols[0].selectbox('Показатель', list(TITLES), format_func=TITLES.get)
     if view == views[2]:
-        quality(t, tables, info)
+        quality(t, tables, info, facts)
     else:
         start = facts.date.min().date()
         initial = start if view==views[1] else max(start, end-timedelta(days=89))
@@ -235,8 +376,12 @@ def page():
             d = d[d[flags[flag]].eq(1)]
         if view==views[0]:
             overview(d,t,tables,info)
+            from dashboard.manager_view import overview_summary
+            overview_summary(facts, tables, info, today, state['status'])
         else:
             demand(d,t,eda)
+            from dashboard.explanation_view import explanation_view
+            explanation_view(MART/'snapshots'/state['run_id'], info, tables, t, datetime.now(TZ).date())
     st.caption('Модельная гостиница · доступность данных ЦБ приближённая, для курса и ставки +1 день, '
                'для инфляции +2 месяца. Результаты нельзя переносить на реальный отель без проверки.')
 

@@ -1,0 +1,22 @@
+target,model_id,horizon,n,radius
+occupancy_pct,ridge,1,30,6.333278232275902
+occupancy_pct,ridge,2,29,6.39314028762783
+occupancy_pct,ridge,3,28,6.6833939457061575
+occupancy_pct,ridge,4,27,6.7779244338870654
+occupancy_pct,ridge,5,26,7.35085358958942
+occupancy_pct,ridge,6,25,6.710367983468103
+occupancy_pct,ridge,7,24,6.967528422460418
+avg_room_price_rub,ridge,1,30,813.6287921164712
+avg_room_price_rub,ridge,2,29,880.8583511396118
+avg_room_price_rub,ridge,3,28,1043.4042993602652
+avg_room_price_rub,ridge,4,27,939.1706422625448
+avg_room_price_rub,ridge,5,26,1017.3102461540129
+avg_room_price_rub,ridge,6,25,1058.7017435187008
+avg_room_price_rub,ridge,7,24,1030.268962889295
+revpar_rub,ridge × ridge,1,30,585.2106617434792
+revpar_rub,ridge × ridge,2,29,644.6936459075623
+revpar_rub,ridge × ridge,3,28,918.0557168501891
+revpar_rub,ridge × ridge,4,27,973.5930262287839
+revpar_rub,ridge × ridge,5,26,1009.5107287347382
+revpar_rub,ridge × ridge,6,25,1023.8284591825559
+revpar_rub,ridge × ridge,7,24,1134.4441332938513

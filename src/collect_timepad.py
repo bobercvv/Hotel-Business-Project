@@ -5,6 +5,7 @@ Usage (from project root):
     python src/collectors.py timepad --month 2024-04
     python src/collectors.py timepad --force --month 2024-04
 
+An explicit current month uses daily caches through yesterday in Moscow.
 Each complete month has a CSV and .meta.json. New checkpoints store immutable
 pages plus a small atomic state file; legacy .partial.csv checkpoints still resume.
 Requires TIMEPAD_TOKEN in the project root .env file (never commit it).
@@ -18,7 +19,7 @@ import os
 import re
 import time
 import uuid
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -140,10 +141,11 @@ def _valid_partial(partial: Path, meta_path: Path, month_key: str,
         return None
 
 
-def _get_page(month_key: str, end: date, offset: int, token: str) -> tuple[list[dict], int]:
+def _get_page(month_key: str, end: date, offset: int, token: str, *,
+              start: date | None = None) -> tuple[list[dict], int]:
     params = {
         "cities": "Москва",
-        "starts_at_min": f"{month_key}-01T00:00:00",
+        "starts_at_min": f"{start or month_key+'-01'}T00:00:00",
         "starts_at_max": f"{end}T23:59:59",
         "limit": LIMIT, "skip": offset,
         "fields": "location,ends_at",
@@ -363,6 +365,46 @@ def _download_month(year: int, month: int, token: str, *, force: bool = False,
     return "success", len(completed)
 
 
+def _moscow_today() -> date:
+    return datetime.now(MOSCOW_TZ).date()
+
+
+def _current_month(today: date, force: bool, started: str) -> dict:
+    """Keep the live month separate from the complete-month archive."""
+    from daily_sources import event_count
+    from synthetic_model import load_config
+
+    month = today.strftime('%Y-%m')
+    day = today.replace(day=1)
+    checked = downloaded = raw = used = 0
+    status = 'cached'
+    details = {}
+    try:
+        config = load_config(PROJECT_ROOT)
+        while day < today:
+            path = PROJECT_ROOT/'data/raw/daily/timepad'/f'{day}.json'
+            cached = path.is_file() and not force
+            info = event_count(PROJECT_ROOT, day, config, force=force)
+            raw += info['raw_events']
+            used += info['events_count']
+            downloaded += int(not cached)
+            checked += 1
+            label = 'кэш' if cached else 'загружено'
+            print(f"{day} | {label} | всего {info['raw_events']} | после фильтрации {info['events_count']}",
+                  flush=True)
+            day += timedelta(days=1)
+        if not checked:
+            print(f'{month} | нет завершённых дней по Москве')
+        status = 'success' if downloaded else 'cached'
+    except (KeyboardInterrupt, Exception) as exc:
+        status = 'partial'
+        details = dict(failed_day=str(day), error=str(exc) or 'Прервано пользователем')
+    log_run(SOURCE, status, raw, started, f'daily month={month}, days={checked}, downloaded={downloaded}')
+    return result(SOURCE, status, raw, mode='daily', month=month,
+                  through=str(day-timedelta(days=1)) if checked else None,
+                  days_checked=checked, days_downloaded=downloaded, used_rows=used, **details)
+
+
 def collect_timepad(month: str | None = None, force: bool = False) -> dict:
     """Collect all missing months from Jan 2024 (or only the requested month).
 
@@ -371,11 +413,17 @@ def collect_timepad(month: str | None = None, force: bool = False) -> dict:
     """
     started = datetime.now().isoformat(timespec="seconds")
     if month is not None:
-        if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month):
-            raise ValueError("--month must be YYYY-MM")
+        if not re.fullmatch(r"(?!0000)\d{4}-(0[1-9]|1[0-2])", month):
+            return result(SOURCE, 'error', error='Укажите месяц в формате YYYY-MM')
         year, mm = map(int, month.split("-"))
-        if not SETTINGS.start_date <= date(year, mm, 1) <= SETTINGS.end_date:
-            raise ValueError(f"Month {month} outside configured period")
+        today = _moscow_today()
+        first = date(year, mm, 1)
+        if first > today:
+            return result(SOURCE, 'error', error=f'{month} — будущий месяц по Москве')
+        if first == today.replace(day=1) and first >= SETTINGS.start_date:
+            return _current_month(today, force, started)
+        if not SETTINGS.start_date <= first <= SETTINGS.end_date:
+            return result(SOURCE, 'error', error=f'{month} вне периода {SETTINGS.start_date} — {SETTINGS.end_date}')
         months = [(year, mm)]
     else:
         months = list(month_iter(SETTINGS.start_date, SETTINGS.end_date))
@@ -427,10 +475,10 @@ def collect_timepad(month: str | None = None, force: bool = False) -> dict:
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Timepad event archive with resume")
-    parser.add_argument("--month", default=None, help="Optional single month (YYYY-MM)")
-    parser.add_argument("--force", action="store_true", help="Refetch completed months")
+    parser.add_argument("--month", default=None, help="YYYY-MM, current month through yesterday in Moscow")
+    parser.add_argument("--force", action="store_true", help="Refetch even if cached")
     args = parser.parse_args()
     answer = collect_timepad(month=args.month, force=args.force)
     print(json.dumps(answer, ensure_ascii=False, indent=2))
-    if answer["status"] == "partial":
+    if answer["status"] in ("partial", "error"):
         raise SystemExit(1)

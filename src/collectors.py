@@ -19,7 +19,7 @@ def main():
         'status', 'consultant', 'open-meteo', 'cbr', 'timepad', 'synthetic'
     ])
     parser.add_argument('--force', action='store_true', help='Refetch data / regenerate synthetic history')
-    parser.add_argument('--month', help='Optional for Timepad: YYYY-MM; without it resume all months from 2024')
+    parser.add_argument('--month', help='Timepad YYYY-MM, текущий месяц по вчера включительно по Москве. Без параметра — завершённые месяцы.')
     parser.add_argument('--config', help='Synthetic generator JSON configuration overrides')
     parser.add_argument('--year', type=int, help='Consultant calendar year')
     parser.add_argument('--seed', type=int, default=42, help='Synthetic generator seed')

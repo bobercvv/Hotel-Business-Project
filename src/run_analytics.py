@@ -1,4 +1,4 @@
-"""Offline dashboard publication. No network or synthetic generation."""
+"""Offline publication (mart/refresh) or a network-enabled daily update."""
 import argparse
 import os
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['mart', 'refresh'])
+    parser.add_argument('mode', choices=['mart', 'refresh', 'daily'])
     args = parser.parse_args()
     for name in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'):
         os.environ[name] = '1'
