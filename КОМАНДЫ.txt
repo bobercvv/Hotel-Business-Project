@@ -1,4 +1,11 @@
 ﻿ГОСТИНИЧНАЯ АНАЛИТИКА — КОМАНДЫ ЗАПУСКА
+
+ДЕМО БЕЗ ТОКЕНОВ (Python 3.13)
+.\run.bat     — подготовить окружение и открыть дашборд
+.\setup.bat   — только установка и проверка готовности
+.\test.bat    — выполнить автоматические тесты
+Подробнее в docs/QUICKSTART.md. Обновление данных запускается отдельно.
+
 PowerShell в VS Code | Windows
 
 Откройте корень проекта, где находятся forecast.py, .venv и папка src.
@@ -91,28 +98,18 @@ forecast.py из раздела 1. Не применяйте --force для об
 4. EDA — РАЗВЕДОЧНЫЙ АНАЛИЗ ДАННЫХ
 ===================================
 
-Открыть ноутбук в VS Code
+Из корня проекта создайте отдельное окружение Jupyter и проверьте оба ноутбука.
 
-code .\notebooks\eda.ipynb
+py -3.13 -m venv ..\eda-env
+..\eda-env\Scripts\python.exe -m pip install -r requirements_eda.txt
+..\eda-env\Scripts\python.exe -X utf8 tests/verify_eda.py
 
-В открытом ноутбуке нажмите «Выбрать ядро» (Select Kernel), укажите
-интерпретатор .venv\Scripts\python.exe и нажмите «Выполнить все» (Run All).
+Для анализа без архивов откройте notebooks\eda_demo.ipynb в VS Code.
+Выберите ядро ..\eda-env\Scripts\python.exe и нажмите «Выполнить все».
 Для работы с ноутбуком в VS Code нужны расширения Python и Jupyter.
 
-Альтернативный запуск всех расчётных ячеек из PowerShell без открытия
-окна ноутбука. Скопируйте блок целиком. Графики сохранятся на диск,
-выводы внутри файла eda.ipynb при этом не обновятся.
-
-@'
-import json
-import matplotlib
-matplotlib.use("Agg")
-with open("notebooks/eda.ipynb", encoding="utf-8") as file:
-    notebook = json.load(file)
-for i, cell in enumerate(notebook["cells"], 1):
-    if cell["cell_type"] == "code":
-        exec(compile("".join(cell["source"]), f"eda.ipynb cell {i}", "exec"))
-'@ | .\.venv\Scripts\python.exe -X utf8 -
+Прямой запуск notebooks\eda.ipynb требует подготовленных архивов и обновляет
+отчёты. Автоматическая проверка полного ноутбука использует временные данные.
 
 Результаты EDA
   reports\eda\          графики, статистика, проверки качества

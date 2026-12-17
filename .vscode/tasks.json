@@ -26,6 +26,72 @@
         "clear": true
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Гостиница — открыть дашборд",
+      "type": "process",
+      "command": "python3.13",
+      "args": [
+        "manage.py",
+        "run"
+      ],
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "manage.bat",
+          "run"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Гостиница — подготовить окружение",
+      "type": "process",
+      "command": "python3.13",
+      "args": [
+        "manage.py",
+        "setup"
+      ],
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "manage.bat",
+          "setup"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Гостиница — запустить тесты",
+      "type": "process",
+      "command": "python3.13",
+      "args": [
+        "manage.py",
+        "test"
+      ],
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "manage.bat",
+          "test"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
     }
   ]
 }

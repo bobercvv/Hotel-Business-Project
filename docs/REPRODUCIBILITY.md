@@ -7,7 +7,7 @@
 В новом каталоге выполните
 
 ```powershell
-git clone --branch v1.1.0 --depth 1 https://github.com/bobercvv/Hotel-Business-Project.git
+git clone --branch v1.2.0 --depth 1 https://github.com/bobercvv/Hotel-Business-Project.git
 Set-Location Hotel-Business-Project
 git rev-parse HEAD
 py -3.13 -m venv .venv
@@ -17,13 +17,13 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1
 ```
 
-Контрольный коммит — `9066ad494267fde3bb2205ee219d2d5cfff71c48`. В чистом клоне прошли 95 тестов, pip не обнаружил конфликтов. В браузере проверены обзор, аналитика спроса, качество прогноза и ценовые сценарии. Остановить приложение можно сочетанием Ctrl+C. После проверки команда `git status --short` должна вернуть пустой результат.
+Сравните идентификатор HEAD с коммитом [тега v1.2.0](https://github.com/bobercvv/Hotel-Business-Project/tree/v1.2.0). Ожидаются 100 успешных тестов и отсутствие конфликтов pip. В браузере проверьте все четыре раздела по [сценарию демонстрации](DASHBOARD.md). Остановить приложение можно сочетанием Ctrl+C. После проверки команда `git status --short` должна вернуть пустой результат.
 
 Для показа готовой витрины не требуется переносить .env, токены, архивы источников или рабочую историю. Даты относятся к снимку. Прогноз на 17–23 декабря 2026 года не обновится при повторном открытии приложения.
 
 ## Дополнительные проверки в обновлённом проекте
 
-Эти файлы добавлены после v1.1.0. Команды ниже выполняйте из корня версии, содержащей tests/verify_demo.py, с установленными зависимостями дашборда.
+Команду выполняйте из корня проекта после установки зависимостей. В Windows она также входит в setup.bat, run.bat и test.bat.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 tests/verify_demo.py
@@ -61,7 +61,7 @@ py -3.13 -m venv ..\eda-env
 
 ## Автоматические проверки GitHub Actions
 
-[Project checks](../.github/workflows/ci.yml) запускается при push в любую ветку и при открытии или обновлении pull request в main. После добавления workflow в основную ветку его также можно будет запустить вручную на вкладке [Actions](https://github.com/bobercvv/Hotel-Business-Project/actions/workflows/ci.yml) через Run workflow. Отправка тега сама по себе проверку не запускает.
+[Project checks](../.github/workflows/ci.yml) запускается при push в любую ветку и при открытии или обновлении pull request в main. Проверки также можно запустить вручную на вкладке [Actions](https://github.com/bobercvv/Hotel-Business-Project/actions/workflows/ci.yml) через Run workflow. Отправка тега сама по себе проверку не запускает.
 
 Три задания работают параллельно с Python 3.13 и лимитом 15 минут на задание.
 
